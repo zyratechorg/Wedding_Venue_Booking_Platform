@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowly | Luxury Wedding Venue Booking Platform - Home 2</title>
+  <meta name="description" content="Discover and book the perfect luxury wedding venue with Vowly. Browse elegant halls, signature packages, and real weddings.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,580;1,400;1,500&family=Jost:ital,wght@0,400;0,430;0,500;0,520;1,400;1,430&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <!-- Apply saved theme/direction before first paint (prevents the flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('rtl') === 'true') {
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- Navigation (Identical) -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Vowly.</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html" class="active">Home 2</a>
+        <a href="services.html">Venues</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary">Login</a>
+        <button class="icon-btn hamburger" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div class="nav-drawer-overlay"></div>
+  <aside class="nav-drawer">
+    <div class="nav-drawer-header">
+      <div class="logo">Vowly.</div>
+      <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html" class="active">Home 2</a>
+      <a href="services.html">Venues</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div style="display: flex; gap: 1rem; margin-top: auto;">
+      <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section (Split Screen) -->
+    <section class="hero-split">
+      <div class="hero-split-copy">
+        <div>
+          <span class="caption eyebrow is-start">The Modern Celebration</span>
+          <h1 style="text-align: left; font-size: clamp(3rem, 5vw, 4.5rem);">A Canvas for Your Love Story</h1>
+          <p class="lead" style="text-align: left; margin-bottom: 2rem;">Discover breathtaking spaces and seamless planning tailored for the modern couple.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="services.html" class="btn btn-primary">Find Your Venue</a>
+            <a href="contact.html" class="btn btn-outline">Book a Tour</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-split-media">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop" alt="Luxury Wedding Venue" loading="eager" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- Marquee Strip (runs the opposite way to the one on Home) -->
+    <section class="marquee-band" aria-label="What Vowly is known for">
+      <div class="marquee marquee-reverse">
+        <div class="marquee-track">
+          <ul class="marquee-group">
+            <li>Timeless Celebrations</li>
+            <li>Award-Winning Cuisine</li>
+            <li>Bespoke Floral Design</li>
+            <li>Six Signature Venues</li>
+            <li>Dedicated Event Planners</li>
+            <li>Est. 2016</li>
+          </ul>
+          <!-- Duplicated for the seamless loop; hidden from assistive tech -->
+          <ul class="marquee-group" aria-hidden="true">
+            <li>Timeless Celebrations</li>
+            <li>Award-Winning Cuisine</li>
+            <li>Bespoke Floral Design</li>
+            <li>Six Signature Venues</li>
+            <li>Dedicated Event Planners</li>
+            <li>Est. 2016</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rest of content remains similar pillars but distinct visually (e.g. alternating text/image rows for Hall Types instead of cards) -->
+    <section class="container" style="padding-block: 6rem;">
+      <div style="text-align: center; margin-bottom: 4rem;">
+        <span class="caption eyebrow">Our Spaces</span>
+        <h2>Explore The Venues</h2>
+      </div>
+      
+      <!-- Alternating Rows -->
+      <div style="display: flex; flex-direction: column; gap: 6rem;">
+        <!-- Row 1 -->
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; gap: 4rem;">
+          <div class="media-frame" style="aspect-ratio: 4/3;"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098&auto=format&fit=crop" alt="Grand Ballroom" loading="lazy"></div>
+          <div>
+            <h3 style="text-align: left;">The Grand Ballroom</h3>
+            <p style="text-align: left; color: var(--text-secondary); margin-bottom: 1rem;">Ideal for grand celebrations, featuring crystal chandeliers and floor-to-ceiling windows. Up to 500 guests.</p>
+            <a href="services.html" class="link-underline" style="font-weight: 500;">Discover More</a>
+          </div>
+        </div>
+        
+        <!-- Row 2 -->
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; gap: 4rem; direction: rtl;">
+          <div class="media-frame" style="aspect-ratio: 4/3;"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=2070&auto=format&fit=crop" alt="Garden Pavilion" loading="lazy"></div>
+          <div style="direction: ltr;">
+            <h3 style="text-align: left;">Garden Pavilion</h3>
+            <p style="text-align: left; color: var(--text-secondary); margin-bottom: 1rem;">An intimate indoor-outdoor experience surrounded by manicured lawns and vibrant floral arrangements. Up to 250 guests.</p>
+            <a href="services.html" class="link-underline" style="font-weight: 500;">Discover More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Seasons (Interactive Explorer) -->
+    <section style="background-color: var(--bg-tertiary); padding-block: 6rem;">
+      <div class="container">
+        <div class="section-heading" style="text-align: center; margin-bottom: 4rem;">
+          <span class="caption eyebrow">Choose Your Season</span>
+          <h2>The Same Space, Four Ways</h2>
+          <p class="subtext">Our venues change character through the year. Select a season to see how the light, the palette, and the mood shift.</p>
+        </div>
+
+        <div class="seasons" data-seasons>
+          <ul class="season-tabs" role="tablist" aria-label="Choose a season">
+            <li role="presentation">
+              <button class="season-tab" role="tab" id="tab-spring" aria-controls="panel-spring" aria-selected="true" data-season="spring">
+                <span class="season-index">01</span>Spring
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="season-tab" role="tab" id="tab-summer" aria-controls="panel-summer" aria-selected="false" tabindex="-1" data-season="summer">
+                <span class="season-index">02</span>Summer
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="season-tab" role="tab" id="tab-autumn" aria-controls="panel-autumn" aria-selected="false" tabindex="-1" data-season="autumn">
+                <span class="season-index">03</span>Autumn
+              </button>
+            </li>
+            <li role="presentation">
+              <button class="season-tab" role="tab" id="tab-winter" aria-controls="panel-winter" aria-selected="false" tabindex="-1" data-season="winter">
+                <span class="season-index">04</span>Winter
+              </button>
+            </li>
+          </ul>
+
+          <div class="season-stage">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=2070&auto=format&fit=crop" alt="Garden Pavilion dressed for a spring wedding" class="is-active" data-season-image="spring" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" alt="The Grand Ballroom dressed for a summer wedding" data-season-image="summer" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop" alt="The Grand Ballroom dressed for an autumn wedding" data-season-image="autumn" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=2070&auto=format&fit=crop" alt="Crystal Banquet dressed for a winter wedding" data-season-image="winter" loading="lazy">
+
+            <div class="season-caption">
+              <div class="season-panel" role="tabpanel" id="panel-spring" aria-labelledby="tab-spring" tabindex="0">
+                <p class="meta">Garden Pavilion &middot; March &ndash; May</p>
+                <h3>Soft light, open doors</h3>
+                <p>The glass walls come alive as the gardens bloom. Long lunches drift into golden-hour ceremonies on the lawn.</p>
+                <ul class="palette">
+                  <li class="palette-label">Palette</li>
+                  <li style="background-color: #F2D9DD;" title="Blush"></li>
+                  <li style="background-color: #C7D6B8;" title="New Leaf"></li>
+                  <li style="background-color: #FBF4E4;" title="Cream"></li>
+                </ul>
+              </div>
+
+              <div class="season-panel" role="tabpanel" id="panel-summer" aria-labelledby="tab-summer" tabindex="0" hidden>
+                <p class="meta">The Grand Ballroom &middot; June &ndash; August</p>
+                <h3>Long evenings, late dancing</h3>
+                <p>Doors thrown open to the terrace, citrus and jasmine on the tables, and a reception that runs well past midnight.</p>
+                <ul class="palette">
+                  <li class="palette-label">Palette</li>
+                  <li style="background-color: #F6E3B4;" title="Sunlight"></li>
+                  <li style="background-color: #E8B9A0;" title="Apricot"></li>
+                  <li style="background-color: #A9C4CE;" title="Pool"></li>
+                </ul>
+              </div>
+
+              <div class="season-panel" role="tabpanel" id="panel-autumn" aria-labelledby="tab-autumn" tabindex="0" hidden>
+                <p class="meta">The Grand Ballroom &middot; September &ndash; November</p>
+                <h3>Candlelight and deep colour</h3>
+                <p>Our most requested season. Crimson florals, warm brass, and hundreds of candles against the original panelling.</p>
+                <ul class="palette">
+                  <li class="palette-label">Palette</li>
+                  <li style="background-color: #8E3B3B;" title="Crimson"></li>
+                  <li style="background-color: #C3A47B;" title="Antique Brass"></li>
+                  <li style="background-color: #6B5B4A;" title="Chestnut"></li>
+                </ul>
+              </div>
+
+              <div class="season-panel" role="tabpanel" id="panel-winter" aria-labelledby="tab-winter" tabindex="0" hidden>
+                <p class="meta">Crystal Banquet &middot; December &ndash; February</p>
+                <h3>Still, bright, and intimate</h3>
+                <p>A smaller room, dressed simply. White anemones, silver, and a fire lit in the entrance hall as guests arrive.</p>
+                <ul class="palette">
+                  <li class="palette-label">Palette</li>
+                  <li style="background-color: #E9EEF2;" title="Frost"></li>
+                  <li style="background-color: #9AA7B1;" title="Pewter"></li>
+                  <li style="background-color: #2E3A42;" title="Midnight"></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Vowly / Testimonials Combined visually -->
+    <section style="background-color: var(--bg-secondary); padding-block: 6rem;">
+      <div class="container grid grid-2" style="align-items: center; gap: 4rem;">
+        <div style="text-align: start;">
+          <span class="caption eyebrow is-start">Why Vowly</span>
+          <h2 style="text-align: start;">The Vowly Promise</h2>
+          <p class="lead" style="text-align: left; margin-bottom: 2rem;">A commitment to bringing your unique vision to life.</p>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li>
+              <h5 style="text-align: left; margin-bottom: 0.25rem;">Expert Curation</h5>
+              <p style="color: var(--text-secondary);">Only the finest vendors and culinary experiences.</p>
+            </li>
+            <li>
+              <h5 style="text-align: left; margin-bottom: 0.25rem;">Seamless Booking</h5>
+              <p style="color: var(--text-secondary);">Manage contracts, payments, and details in one modern dashboard.</p>
+            </li>
+          </ul>
+        </div>
+        <blockquote class="card quote-card" style="background-color: var(--bg-primary); padding: 3rem;">
+           <i class="ph-fill ph-quotes"></i>
+           <p class="pull-quote">Choosing Vowly was the best decision we made. The venue was impeccable and the process was stress-free. True luxury from start to finish.</p>
+           <div class="quote-attrib">
+             <span class="caption">— Liam &amp; Charlotte</span>
+           </div>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="cta-banner">
+      <div class="cta-banner-media">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=2070&auto=format&fit=crop" alt="" aria-hidden="true" loading="lazy">
+      </div>
+
+      <div class="container">
+        <div class="cta-banner-content">
+          <span class="caption eyebrow">Your Date Awaits</span>
+          <h2>Let&rsquo;s find the day that&rsquo;s yours</h2>
+          <p class="lead">Tell us your season and your guest list, and we will hold a date while you decide. Private tours run every Thursday and Saturday.</p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-light">Check Availability</a>
+            <a href="services.html" class="btn btn-ghost">Browse the Venues</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Identical) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;">Vowly.</a>
+          <p class="caption" style="margin-bottom: 1rem; max-width: 300px; text-align: start;">Redefining luxury celebrations with breathtaking venues and impeccable service.</p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo" style="font-size: 1.5rem;"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo" style="font-size: 1.5rem;"></i></a>
+            <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul class="footer-links">
+            <li><a href="services.html">Venues</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="blog.html">Journal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Newsletter</h5>
+          <p class="caption" style="text-align: start;">Subscribe for inspiration and exclusive offers.</p>
+          <form style="margin-top: 1rem; display: flex; gap: 0.5rem;" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Email Address" class="form-control" style="padding: 0.5rem; font-size: 0.875rem;" required aria-label="Email Address">
+            <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="caption">&copy; 2026 Vowly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* RTL Support for Vowly */
+
+/* In RTL, the drawer should slide from the left */
+[dir="rtl"] .nav-drawer {
+  right: auto;
+  left: -100%;
+  box-shadow: 24px 0 64px -24px rgba(10, 11, 12, 0.35);
+  border-inline-start: none;
+  border-inline-end: 1px solid var(--border-color);
+}
+
+[dir="rtl"] body.drawer-open .nav-drawer {
+  transform: translateX(100%);
+}
+
+/* Because we used logical properties like `margin-inline`, `padding-inline`, `margin-block-start`,
+most of the layout will flip automatically. The below are for things that require specific flips. */
+
+/* Underline sweeps should originate from the reading edge */
+[dir="rtl"] .nav-links a::after,
+[dir="rtl"] .link-underline::after {
+  transform-origin: left;
+}
+[dir="rtl"] .nav-links a:hover::after,
+[dir="rtl"] .nav-links a.active::after {
+  transform-origin: right;
+}
+[dir="rtl"] .link-underline:hover::after {
+  transform-origin: right;
+}
+
+/* Eyebrow flourish and split-hero divider follow the inline direction */
+[dir="rtl"] .eyebrow::after {
+  background: linear-gradient(270deg, var(--gold), transparent);
+}
+
+[dir="rtl"] .hero-split-media::after {
+  background: linear-gradient(to left, rgba(16, 17, 19, 0.12), transparent 30%);
+}
+
+/* The button light-sweep should travel with the text direction */
+[dir="rtl"] .btn::before {
+  transform: translateX(120%);
+}
+[dir="rtl"] .btn:hover::before {
+  transform: translateX(-120%);
+}
+
+/* The marquee should travel with the reading direction */
+[dir="rtl"] .marquee-track { animation-direction: reverse; }
+[dir="rtl"] .marquee-reverse .marquee-track { animation-direction: normal; }
+
+/* Serif display type needs a touch more room when mirrored */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  letter-spacing: 0;
+}

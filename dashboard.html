@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowly | Couple Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,580;1,400;1,500&family=Jost:ital,wght@0,400;0,430;0,500;0,520;1,400;1,430&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 2.5rem;
+      min-height: calc(100vh - var(--header-height));
+      position: relative;
+    }
+
+    .dashboard-sidebar {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-color);
+      padding-block: 1.75rem;
+      padding-inline-end: 1rem;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--header-height) + 1rem);
+      max-height: calc(100vh - var(--header-height) - 2rem);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .dashboard-sidebar::-webkit-scrollbar { display: none; }
+
+    /* --- App bar: hamburger + brand, then utility icons --- */
+    .dash-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    /* style.css hides these below 1024 for the marketing navbar; the app bar keeps them */
+    .dash-bar .theme-toggle,
+    .dash-bar .rtl-toggle { display: flex; }
+    .dash-bar .nav-actions { gap: 0.25rem; }
+
+    .sidebar-toggle {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background-color: var(--accent-wash);
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: background-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft);
+    }
+    .sidebar-toggle:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .sidebar-mark {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-size: 1.2rem;
+    }
+    .sidebar-wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .sidebar-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-block-end: 0.85rem;
+      padding-inline-start: 1rem;
+      white-space: nowrap;
+    }
+
+    .nav-badge {
+      margin-inline-start: auto;
+      flex: 0 0 auto;
+      min-width: 22px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--gold);
+      color: #3A2E1B;
+      font-size: 0.6875rem;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    /* Kept outside .dashboard-nav — that list's handler preventDefaults every link */
+    .sidebar-logout {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-start: 2.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      color: #C0453F;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      transition: background-color 0.3s var(--ease-soft);
+    }
+    .sidebar-logout i { font-size: 1.25rem; }
+    .sidebar-logout:hover { background-color: rgba(192, 69, 63, 0.09); }
+
+    .dashboard-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    /* --- Collapsed icon rail (1024+ only) --- */
+    .dashboard-layout.is-collapsed { grid-template-columns: 84px 1fr; }
+    .is-collapsed .dashboard-sidebar { padding-inline-end: 0; align-items: center; }
+    .is-collapsed .sidebar-label,
+    .is-collapsed .nav-text { display: none; }
+    .is-collapsed .dashboard-nav { width: 100%; }
+    .is-collapsed .dashboard-nav a,
+    .is-collapsed .sidebar-logout {
+      justify-content: center;
+      padding-inline: 0;
+      gap: 0;
+    }
+    /* The count becomes a dot once its label is gone */
+    .is-collapsed .nav-badge {
+      position: absolute;
+      top: 7px;
+      inset-inline-end: 15px;
+      margin: 0;
+      min-width: 9px;
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      font-size: 0;
+      color: transparent;
+    }
+
+    .dash-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1099;
+      background: rgba(10, 11, 12, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease-soft), visibility 0.4s var(--ease-soft);
+    }
+
+    
+    .dashboard-nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      letter-spacing: 0.01em;
+      transition: background-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft);
+    }
+    .dashboard-nav a i {
+      font-size: 1.25rem;
+      opacity: 0.75;
+      transition: opacity 0.3s var(--ease-soft);
+    }
+    .dashboard-nav a:hover {
+      background-color: var(--accent-wash);
+      color: var(--text-primary);
+    }
+    .dashboard-nav a.active {
+      background-image: linear-gradient(90deg, var(--accent-wash), transparent);
+      color: var(--accent-deep);
+    }
+    .dashboard-nav a.active i { opacity: 1; }
+    /* Marks the current section without shifting the label */
+    .dashboard-nav a.active::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--accent);
+    }
+    [dir="rtl"] .dashboard-nav a.active::before { border-radius: 3px 0 0 3px; }
+    .dashboard-pane {
+      display: none;
+      padding-block: 2rem;
+    }
+    .dashboard-pane.active {
+      display: block;
+      animation: paneIn 0.5s var(--ease-out) both;
+    }
+    @keyframes paneIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .dashboard-pane > h2 {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+    }
+
+    .panel-sm { padding: 1.5rem; }
+
+    .stat-card {
+      text-align: left;
+      align-items: flex-start;
+      padding: 1.5rem;
+    }
+    .stat-card > * { text-align: start; }
+    .stat-card > .caption:first-child,
+    .panel-sm > .caption:first-child {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       Hover states. Hover signals interactivity, so it goes on things you
+       can act on, plus a quiet row highlight on lists you scan.
+       ===================================================================== */
+
+    /* Stat tiles inherit .card's -6px marketing lift; too eager for a readout */
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: color-mix(in srgb, var(--accent) 30%, var(--border-color));
+    }
+
+    /* Add-on rows are selectable — the whole row is the target */
+    .addon-row {
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out),
+                  border-color 0.35s var(--ease-soft), background-color 0.35s var(--ease-soft);
+    }
+    .addon-row:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border-color));
+    }
+    .addon-row:has(.addon-checkbox:checked) {
+      border-color: var(--accent);
+      background-color: var(--accent-wash);
+    }
+    .addon-row:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-wash);
+    }
+    .addon-row .addon-price {
+      font-variant-numeric: tabular-nums;
+      transition: color 0.35s var(--ease-soft);
+    }
+    .addon-row:hover .addon-price { color: var(--accent-deep); }
+
+    /* Scannable rows */
+    .activity-list { list-style: none; padding: 0; }
+    .activity-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.75rem;
+      margin-inline: -0.75rem;
+      border-radius: var(--radius);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.3s var(--ease-soft);
+    }
+    .activity-list li:last-child { border-bottom: 0; }
+    .activity-list li:hover { background-color: var(--accent-wash); }
+
+    .payment-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .payment-table th {
+      padding: 1rem 0.75rem;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border-color);
+    }
+    .payment-table td {
+      padding: 1rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .payment-table tbody tr { transition: background-color 0.3s var(--ease-soft); }
+    .payment-table tbody tr:hover { background-color: var(--accent-wash); }
+
+    /* Message composer sits flush to the panel edge; lift it on focus */
+    .msg-bubble { transition: border-color 0.35s var(--ease-soft); }
+    .msg-bubble:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border-color)); }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border: 1px solid transparent;
+    }
+    .status-pending   { background: #FBF1D8; color: #7A5C12; border-color: #EFDDAF; }
+    .status-confirmed { background: #E1EFDF; color: #3B6B36; border-color: #C6E0C2; }
+    [data-theme="dark"] .status-pending   { background: rgba(216, 188, 145, 0.14); color: #E4C68F; border-color: rgba(216, 188, 145, 0.28); }
+    [data-theme="dark"] .status-confirmed { background: rgba(168, 190, 147, 0.14); color: #B6CFA1; border-color: rgba(168, 190, 147, 0.3); }
+
+/* ============ below 1024 (768 + 360): sidebar becomes a drawer ======= */
+    @media (max-width: 1023px) {
+      .dashboard-layout,
+      .dashboard-layout.is-collapsed {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      /* Sits below the app bar so the hamburger that opened it stays reachable */
+      .dashboard-sidebar {
+        position: fixed;
+        top: var(--header-height);
+        bottom: 0;
+        inset-inline-start: 0;
+        width: min(84vw, 300px);
+        max-height: none;
+        z-index: 1100;
+        padding: 1.5rem 1.25rem;
+        background-color: var(--bg-primary);
+        border-right: 1px solid var(--border-color);
+        box-shadow: 24px 0 64px -24px rgba(10, 11, 12, 0.4);
+        transform: translateX(-100%);
+        transition: transform 0.45s var(--ease-out);
+        align-items: stretch;
+      }
+      .dash-backdrop { top: var(--header-height); }
+      [dir="rtl"] .dashboard-sidebar { transform: translateX(100%); }
+      .dashboard-layout.is-open .dashboard-sidebar { transform: none; }
+      .dashboard-layout.is-open .dash-backdrop { opacity: 1; visibility: visible; }
+
+      /* The drawer always shows the full sidebar, never the rail */
+      .dashboard-sidebar .sidebar-label { display: block; }
+      .dashboard-sidebar .nav-text { display: inline; }
+      .dashboard-sidebar .dashboard-nav a,
+      .dashboard-sidebar .sidebar-logout {
+        justify-content: flex-start;
+        padding-inline: 1rem;
+        gap: 0.75rem;
+      }
+      .dashboard-sidebar .nav-badge {
+        position: static;
+        margin-inline-start: auto;
+        min-width: 22px;
+        width: auto;
+        height: 22px;
+        padding-inline: 6px;
+        font-size: 0.6875rem;
+        color: #3A2E1B;
+      }
+
+      body.dash-open { overflow: hidden; }
+    }
+  </style>
+  <!-- Apply saved theme/direction before first paint (prevents the flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('rtl') === 'true') {
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- App bar: one hamburger, one brand -->
+  <header class="navbar dash-bar">
+    <div class="container">
+      <div class="dash-bar-left">
+        <button type="button" class="sidebar-toggle" data-dash-toggle
+                aria-label="Collapse menu" aria-expanded="true" aria-controls="dash-sidebar">
+          <i class="ph ph-list"></i>
+        </button>
+        <a href="index.html" class="sidebar-brand" title="Back to Vowly">
+          <span class="sidebar-mark"><i class="ph ph-flower-tulip"></i></span>
+          <span class="sidebar-wordmark">Vowly</span>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <a href="#profile" class="icon-btn" aria-label="Profile &amp; Settings"><i class="ph ph-user-circle"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: var(--header-height);">
+    <div class="container dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar" id="dash-sidebar">
+        <p class="sidebar-label">Couple&rsquo;s Portal</p>
+
+        <ul class="dashboard-nav">
+          <li><a href="#overview" class="active" title="Overview" aria-label="Overview"><i class="ph ph-squares-four"></i><span class="nav-text">Overview</span></a></li>
+          <li><a href="#availability" title="Venue Availability" aria-label="Venue Availability"><i class="ph ph-calendar"></i><span class="nav-text">Venue Availability</span></a></li>
+          <li><a href="#request" title="My Booking Request" aria-label="My Booking Request"><i class="ph ph-file-text"></i><span class="nav-text">My Booking Request</span></a></li>
+          <li><a href="#addons" title="Add-on Packages" aria-label="Add-on Packages"><i class="ph ph-plus-circle"></i><span class="nav-text">Add-on Packages</span></a></li>
+          <li><a href="#contract" title="Contract" aria-label="Contract"><i class="ph ph-signature"></i><span class="nav-text">Contract</span></a></li>
+          <li><a href="#payments" title="Payments" aria-label="Payments"><i class="ph ph-credit-card"></i><span class="nav-text">Payments</span></a></li>
+          <li><a href="#messages" title="Messages" aria-label="Messages, 1 unread"><i class="ph ph-chat-circle"></i><span class="nav-text">Messages</span><span class="nav-badge">1</span></a></li>
+          <li><a href="#profile" title="Profile &amp; Settings" aria-label="Profile and Settings"><i class="ph ph-user"></i><span class="nav-text">Profile &amp; Settings</span></a></li>
+        </ul>
+
+        <a href="login.html" class="sidebar-logout" title="Logout">
+          <i class="ph ph-sign-out"></i><span class="nav-text">Logout</span>
+        </a>
+      </aside>
+
+      <div class="dash-backdrop" data-dash-backdrop></div>
+
+      <!-- Content -->
+      <div class="dashboard-content">
+
+        <!-- 1. Overview -->
+        <section id="overview" class="dashboard-pane active">
+          <h2 style="text-align: left; margin-bottom: 2rem;">Welcome, Emma & James</h2>
+          
+          <div class="grid grid-3" style="margin-bottom: 2rem;">
+            <div class="card stat-card">
+              <span class="caption">Booking Status</span>
+              <h4 style="margin: 0.5rem 0;"><span class="status-badge status-pending">Under Review</span></h4>
+              <p class="caption">We are reviewing your requested date.</p>
+            </div>
+            <div class="card stat-card">
+              <span class="caption">Wedding Date</span>
+              <h4 style="margin: 0.5rem 0;">Oct 12, 2024</h4>
+              <p class="caption">245 days to go!</p>
+            </div>
+            <div class="card stat-card">
+              <span class="caption">Next Action Needed</span>
+              <h4 style="margin: 0.5rem 0; color: var(--accent);">Sign Contract</h4>
+              <p class="caption">Once date is confirmed.</p>
+            </div>
+          </div>
+          
+          <div class="panel">
+            <h4 style="text-align: left; margin-bottom: 1rem;">Recent Activity</h4>
+            <ul class="activity-list">
+              <li>
+                <span>Inquiry submitted for The Grand Ballroom</span>
+                <span class="caption">Today</span>
+              </li>
+              <li>
+                <span>Account created</span>
+                <span class="caption">Today</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 2. Venue Availability -->
+        <section id="availability" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">Venue Availability</h2>
+          <p class="lead" style="text-align: left; margin-bottom: 2rem;">Check open dates for your preferred venue.</p>
+          
+          <div class="panel" style="min-height: 400px; display: flex; align-items: center; justify-content: center;" id="calendar-mock">
+            <!-- Populated by dashboard.js placeholder -->
+          </div>
+        </section>
+
+        <!-- 3. My Booking Request -->
+        <section id="request" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">My Booking Request</h2>
+          <p class="lead" style="text-align: left; margin-bottom: 2rem;">Review and edit your initial inquiry details.</p>
+          
+          <form class="needs-validation" novalidate>
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="req_date">Requested Date</label>
+                <input type="date" id="req_date" class="form-control" value="2024-10-12" required>
+              </div>
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="req_venue">Requested Venue</label>
+                <select id="req_venue" class="form-control" required>
+                  <option value="grand_ballroom" selected>The Grand Ballroom</option>
+                  <option value="garden_pavilion">Garden Pavilion</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="req_guests">Estimated Guests</label>
+              <input type="number" id="req_guests" class="form-control" value="180" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Request</button>
+          </form>
+        </section>
+
+        <!-- 4. Add-on Packages -->
+        <section id="addons" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">Add-on Packages</h2>
+          <p class="lead" style="text-align: left; margin-bottom: 2rem;">Enhance your celebration with our signature services.</p>
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+            <label class="panel panel-sm addon-row" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+              <div>
+                <h5 style="text-align: left; margin-bottom: 0.25rem;">Premium Floral Design</h5>
+                <p class="caption">Bespoke arrangements and arches.</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="addon-price">$3,500</span>
+                <input type="checkbox" class="addon-checkbox" data-price="3500" style="width: 20px; height: 20px;">
+              </div>
+            </label>
+
+            <label class="panel panel-sm addon-row" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+              <div>
+                <h5 style="text-align: left; margin-bottom: 0.25rem;">Live String Quartet</h5>
+                <p class="caption">For the ceremony and cocktail hour.</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="addon-price">$1,200</span>
+                <input type="checkbox" class="addon-checkbox" data-price="1200" style="width: 20px; height: 20px;">
+              </div>
+            </label>
+          </div>
+          
+          <div style="text-align: right;">
+            <h4 style="margin: 0;">Add-ons Total: <span id="addon-total" style="color: var(--accent);">$0</span></h4>
+          </div>
+        </section>
+
+        <!-- 5. Contract -->
+        <section id="contract" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">Contract</h2>
+          
+          <div class="panel" style="padding: 3rem; text-align: center;">
+            <i class="ph ph-file-dashed" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+            <h4 style="margin-bottom: 0.5rem;">Contract Pending</h4>
+            <p style="color: var(--text-secondary); max-width: 400px; margin-inline: auto;">Once your date and venue are confirmed by our team, your contract will appear here for e-signature.</p>
+          </div>
+        </section>
+
+        <!-- 6. Payments -->
+        <section id="payments" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">Payments</h2>
+          
+          <div class="grid grid-2" style="margin-bottom: 2rem;">
+            <div class="panel panel-sm">
+              <span class="caption">Total Estimated Cost</span>
+              <h3 style="text-align: left; margin: 0.5rem 0;">$15,000</h3>
+            </div>
+            <div class="panel panel-sm">
+              <span class="caption">Amount Paid</span>
+              <h3 style="text-align: left; margin: 0.5rem 0;">$0</h3>
+            </div>
+          </div>
+
+          <h4 style="text-align: left; margin-bottom: 1rem;">Payment Schedule</h4>
+          <table class="payment-table">
+            <thead>
+              <tr>
+                <th>Installment</th>
+                <th>Amount</th>
+                <th>Due Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Deposit (20%)</td>
+                <td>$3,000</td>
+                <td>Upon Signing</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td>Milestone 1</td>
+                <td>$6,000</td>
+                <td>6 Months Prior</td>
+                <td><span class="status-badge" style="background: #E2E3E5; color: #383D41;">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td>Final Balance</td>
+                <td>$6,000</td>
+                <td>1 Month Prior</td>
+                <td><span class="status-badge" style="background: #E2E3E5; color: #383D41;">Upcoming</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 7. Messages -->
+        <section id="messages" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">Messages</h2>
+          
+          <div class="panel" style="padding: 0; display: flex; flex-direction: column; height: 500px; overflow: hidden;">
+            <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); background-color: var(--bg-primary);">
+              <h5 style="margin: 0; text-align: left;">Elena Rodriguez <span class="caption">(Event Planner)</span></h5>
+            </div>
+            <div style="flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
+              
+              <div class="msg-bubble" style="align-self: flex-start; max-width: 80%; background-color: var(--bg-primary); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border-color);">
+                <p style="margin: 0; font-size: 0.95rem;">Hello Emma & James! Thank you for inquiring about The Grand Ballroom. I am reviewing your requested date now and will get back to you shortly.</p>
+                <span class="caption" style="display: block; margin-top: 0.5rem; text-align: right;">10:00 AM</span>
+              </div>
+
+            </div>
+            <div style="padding: 1rem; border-top: 1px solid var(--border-color);">
+              <form style="display: flex; gap: 0.5rem;" onsubmit="event.preventDefault();">
+                <input type="text" class="form-control" placeholder="Type your message..." style="flex: 1;">
+                <button type="submit" class="btn btn-primary"><i class="ph ph-paper-plane-right"></i></button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Profile & Settings -->
+        <section id="profile" class="dashboard-pane">
+          <h2 style="text-align: left; margin-bottom: 1rem;">Profile & Settings</h2>
+          
+          <form class="needs-validation" novalidate style="max-width: 600px;">
+            <div class="form-group">
+              <label class="form-label" for="prof_names">Names</label>
+              <input type="text" id="prof_names" class="form-control" value="Emma & James" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof_email">Email</label>
+              <input type="email" id="prof_email" class="form-control" value="hello@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof_phone">Phone Number</label>
+              <input type="tel" id="prof_phone" class="form-control" placeholder="(555) 123-4567">
+            </div>
+            
+            <h4 style="text-align: left; margin-top: 3rem; margin-bottom: 1.5rem;">Password Reset</h4>
+            <div class="form-group">
+              <label class="form-label" for="curr_pass">Current Password</label>
+              <input type="password" id="curr_pass" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new_pass">New Password</label>
+              <input type="password" id="new_pass" class="form-control">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save Changes</button>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

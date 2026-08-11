@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowly | Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,580;1,400;1,500&family=Jost:ital,wght@0,400;0,430;0,500;0,520;1,400;1,430&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <!-- Apply saved theme/direction before first paint (prevents the flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('rtl') === 'true') {
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Vowly.</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Venues</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary">Login</a>
+        <button class="icon-btn hamburger" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="nav-drawer">
+    <div class="nav-drawer-header">
+      <div class="logo">Vowly.</div>
+      <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Venues</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </aside>
+
+  <main style="padding-top: var(--header-height);">
+    <section class="container" style="padding-block: 4rem;">
+      <div class="page-header">
+        <span class="caption eyebrow">Enquiries</span>
+        <h1>Let&rsquo;s Connect</h1>
+        <p class="lead">Reach out to our planning team to schedule a private tour or inquire about availability for your preferred date.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem;">
+        
+        <!-- Contact Form -->
+        <div class="panel">
+          <h3 style="text-align: left; margin-bottom: 2rem;">Inquiry Form</h3>
+          <!-- INTEGRATION PLACEHOLDER: action="https://formspree.io/f/your-id" method="POST" -->
+          <form class="needs-validation" novalidate>
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="couple_names">Couple's Names</label>
+                <input type="text" id="couple_names" name="couple_names" class="form-control" placeholder="Emma & James" required>
+                <div class="form-error">Please enter your names.</div>
+              </div>
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="hello@example.com" required>
+                <div class="form-error">Please enter a valid email.</div>
+              </div>
+            </div>
+
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="wedding_date">Preferred Date</label>
+                <input type="date" id="wedding_date" name="wedding_date" class="form-control" required>
+                <div class="form-error">Please select a date.</div>
+              </div>
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="guest_count">Estimated Guests</label>
+                <input type="number" id="guest_count" name="guest_count" class="form-control" placeholder="e.g. 150" min="50" max="500" required>
+                <div class="form-error">Please enter guest count (50-500).</div>
+              </div>
+            </div>
+
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="preferred_hall">Preferred Venue</label>
+                <select id="preferred_hall" name="preferred_hall" class="form-control" required>
+                  <option value="">Select a Venue...</option>
+                  <option value="grand_ballroom">The Grand Ballroom</option>
+                  <option value="garden_pavilion">Garden Pavilion</option>
+                  <option value="crystal_banquet">Crystal Banquet</option>
+                  <option value="undecided">Undecided / Open to options</option>
+                </select>
+                <div class="form-error">Please select a venue.</div>
+              </div>
+              <div class="form-group" style="margin: 0;">
+                <label class="form-label" for="budget">Budget Range</label>
+                <select id="budget" name="budget" class="form-control" required>
+                  <option value="">Select Range...</option>
+                  <option value="under_10k">Under $10,000</option>
+                  <option value="10k_25k">$10,000 - $25,000</option>
+                  <option value="25k_50k">$25,000 - $50,000</option>
+                  <option value="50k_plus">$50,000+</option>
+                </select>
+                <div class="form-error">Please select a budget range.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Additional Details</label>
+              <textarea id="message" name="message" class="form-control" rows="4" placeholder="Tell us about your vision..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+          </form>
+        </div>
+
+        <!-- Contact Info & Map -->
+        <div>
+          <h3 style="text-align: left; margin-bottom: 2rem;">Contact Information</h3>
+          <ul class="contact-list">
+            <li>
+              <i class="ph ph-map-pin"></i>
+              <div>
+                <h5 style="text-align: left; margin-bottom: 0.25rem;">Address</h5>
+                <p style="color: var(--text-secondary);">123 Luxury Estate Drive<br>Beverly Hills, CA 90210</p>
+              </div>
+            </li>
+            <li>
+              <i class="ph ph-phone"></i>
+              <div>
+                <h5 style="text-align: left; margin-bottom: 0.25rem;">Phone</h5>
+                <p style="color: var(--text-secondary);">+1 (310) 555-0198</p>
+              </div>
+            </li>
+            <li>
+              <i class="ph ph-envelope"></i>
+              <div>
+                <h5 style="text-align: left; margin-bottom: 0.25rem;">Email</h5>
+                <p style="color: var(--text-secondary);">hello@vowly.com</p>
+              </div>
+            </li>
+          </ul>
+          
+          <h5 style="text-align: left; margin-bottom: 1rem;">Follow Us</h5>
+          <div style="display: flex; gap: 1rem; margin-bottom: 3rem;">
+            <a href="#" class="icon-btn social-btn" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="icon-btn social-btn" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+            <a href="#" class="icon-btn social-btn" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          </div>
+
+          <!-- INTEGRATION PLACEHOLDER: Google Maps -->
+          <div class="map-placeholder">
+            <p class="caption">Google Maps Integration Placeholder</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none;">
+        <p class="caption">&copy; 2026 Vowly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

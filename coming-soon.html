@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowly | Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,580;1,400;1,500&family=Jost:ital,wght@0,400;0,430;0,500;0,520;1,400;1,430&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <!-- Apply saved theme/direction before first paint (prevents the flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('rtl') === 'true') {
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="on-media" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop');">
+
+  <main class="page-centered" style="color: #fff;">
+    <div style="text-align: center; max-width: 600px; width: 100%;">
+      <div class="logo" style="color: #fff; margin-bottom: 4rem;">Vowly.</div>
+
+      <span class="caption eyebrow" style="color: rgba(255,255,255,0.75);">Opening Soon</span>
+      <h1 style="color: #fff;">Something Beautiful is Coming</h1>
+      <p class="lead" style="color: rgba(255,255,255,0.8);">We are crafting a new standard for luxury wedding bookings. Be the first to know when we launch.</p>
+      
+      <div class="countdown">
+        <div class="countdown-item">
+          <div class="countdown-value" id="days">00</div>
+          <span class="caption">Days</span>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="hours">00</div>
+          <span class="caption">Hours</span>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="minutes">00</div>
+          <span class="caption">Minutes</span>
+        </div>
+      </div>
+
+      <form class="needs-validation" novalidate style="display: flex; gap: 0.5rem; max-width: 400px; margin-inline: auto;" onsubmit="event.preventDefault();">
+        <input type="email" class="form-control" placeholder="Enter your email" required style="flex: 1;">
+        <button type="submit" class="btn btn-light">Notify Me</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // Simple countdown logic
+    const launchDate = new Date();
+    launchDate.setDate(launchDate.getDate() + 30); // 30 days from now
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = launchDate.getTime() - now;
+      
+      if (distance < 0) return;
+      
+      document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+      document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+      document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+    }
+    
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
