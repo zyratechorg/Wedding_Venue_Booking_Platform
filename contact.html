@@ -30,7 +30,7 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo">Vowly.</a>
+      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="home2.html">Home 2</a>
@@ -49,9 +49,10 @@
     </div>
   </header>
 
+  <div class="nav-drawer-overlay"></div>
   <aside class="nav-drawer">
     <div class="nav-drawer-header">
-      <div class="logo">Vowly.</div>
+      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></div>
       <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
     </div>
     <nav class="nav-links">
@@ -62,8 +63,13 @@
       <a href="blog.html">Blog</a>
       <a href="contact.html" class="active">Contact</a>
       <a href="dashboard.html">Dashboard</a>
-      <a href="login.html">Login</a>
     </nav>
+
+    <a href="login.html" class="btn btn-primary drawer-cta">Login</a>
+      <div style="display: flex; gap: 1rem; margin-top: auto;">
+      <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
   </aside>
 
   <main style="padding-top: var(--header-height);">

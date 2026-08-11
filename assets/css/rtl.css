@@ -1,16 +1,16 @@
 /* RTL Support for Vowly */
 
-/* In RTL, the drawer should slide from the left */
+/* In RTL the drawer parks against the left edge and hides to the left.
+   `inset-inline-end: 0` already flips it, so only the hide direction changes. */
 [dir="rtl"] .nav-drawer {
-  right: auto;
-  left: -100%;
+  transform: translateX(-100%);
   box-shadow: 24px 0 64px -24px rgba(10, 11, 12, 0.35);
   border-inline-start: none;
   border-inline-end: 1px solid var(--border-color);
 }
 
 [dir="rtl"] body.drawer-open .nav-drawer {
-  transform: translateX(100%);
+  transform: translateX(0);
 }
 
 /* Because we used logical properties like `margin-inline`, `padding-inline`, `margin-block-start`,

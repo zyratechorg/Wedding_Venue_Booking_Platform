@@ -38,6 +38,9 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
 
+  /* Single source of truth for logo size everywhere it appears */
+  --logo-height: 38px;
+
   /* Layered light — ambient + key, never a single flat blur */
   --shadow: 0 1px 2px rgba(29, 31, 34, 0.04),
             0 8px 24px -10px rgba(29, 31, 34, 0.08),
@@ -1263,7 +1266,7 @@ section {
   -webkit-backdrop-filter: none;
   border-bottom-color: transparent;
 }
-.navbar.is-over-hero:not(.is-scrolled) .logo,
+/* .logo deliberately excluded — the brand mark keeps its own colour */
 .navbar.is-over-hero:not(.is-scrolled) .nav-links a,
 .navbar.is-over-hero:not(.is-scrolled) .icon-btn {
   color: #FFFFFF;
@@ -1290,15 +1293,21 @@ section {
   align-items: center;
   gap: var(--space-3);
 }
+/* Brand mark — one height token drives header, footer, auth and dashboard.
+   Layout only: the wrapper must not impose colour or opacity on the mark. */
 .logo {
-  font-family: var(--font-serif);
-  font-size: 1.9rem;
-  font-weight: 580;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  transition: color 0.4s var(--ease-soft), opacity 0.3s var(--ease-soft);
+  display: inline-flex;
+  align-items: center;
 }
-.logo:hover { opacity: 0.7; }
+/* The mark renders in exactly one colour everywhere — no hover fade, no
+   inversion over imagery, no theme variation. Its colour lives in the SVG. */
+.brand-logo {
+  height: var(--logo-height);
+  width: auto;
+  display: block;
+  opacity: 1;
+  filter: none;
+}
 .nav-links {
   display: flex;
   align-items: center;
@@ -1376,11 +1385,15 @@ section {
   visibility: hidden;
   transition: opacity 0.45s var(--ease-soft), visibility 0.45s var(--ease-soft);
 }
+/* Parked flush to the edge and hidden by its own width. Offsetting with
+   `right: -100%` instead would only line up when the drawer is as wide as
+   the viewport — at 1024 it left the panel entirely off-screen. */
 .nav-drawer {
   position: fixed;
   top: 0;
   bottom: 0;
-  right: -100%; /* Slides from right */
+  inset-inline-end: 0;
+  transform: translateX(100%);
   width: 84%;
   max-width: 420px;
   background-color: var(--bg-primary);
@@ -1418,6 +1431,12 @@ section {
 .nav-drawer .nav-links a::after { display: none; }
 .nav-drawer .nav-links a:hover { padding-inline-start: var(--space-1); }
 
+/* Login is an action, not another destination in the list */
+.nav-drawer .drawer-cta {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
 /* Open states */
 body.drawer-open {
   overflow: hidden;
@@ -1427,7 +1446,7 @@ body.drawer-open .nav-drawer-overlay {
   visibility: visible;
 }
 body.drawer-open .nav-drawer {
-  transform: translateX(-100%);
+  transform: translateX(0);
 }
 
 /* Hero */
@@ -1752,16 +1771,7 @@ main > .page-centered {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  color: var(--accent-deep);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 0.875rem;
   margin-block-end: var(--space-4);
-}
-.auth-brand i {
-  font-size: 1.4rem;
-  letter-spacing: normal;
 }
 
 .auth-title {
@@ -2908,8 +2918,11 @@ body.lightbox-open { overflow: hidden; }
 /* Responsiveness */
 @media (max-width: 1024px) {
   :root { --header-height: 72px; }
+  /* Everything here also lives in the drawer, so the bar keeps only the
+     logo and the hamburger */
   .navbar .nav-links { display: none; }
   .navbar .theme-toggle { display: none; }
+  .navbar .rtl-toggle { display: none; }
   .navbar .btn-primary { display: none; }
   .navbar .hamburger { display: flex; }
   .footer-grid {

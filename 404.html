@@ -30,7 +30,7 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo">Vowly.</a>
+      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="services.html">Venues</a>
@@ -39,9 +39,28 @@
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
         <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <button class="icon-btn hamburger" aria-label="Open Menu"><i class="ph ph-list"></i></button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div class="nav-drawer-overlay"></div>
+  <aside class="nav-drawer">
+    <div class="nav-drawer-header">
+      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></div>
+      <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Venues</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display: flex; gap: 1rem; margin-top: auto;">
+      <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+  </aside>
 
   <main style="padding-top: var(--header-height);">
     <section class="page-centered" style="flex-direction: column; text-align: center;">
