@@ -431,6 +431,214 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* =========================================================================
+     FAQ accordion
+     ========================================================================= */
+  document.querySelectorAll('[data-faq]').forEach(faq => {
+    const items = [...faq.querySelectorAll('.faq-item')];
+
+    const setOpen = (item, open) => {
+      const btn = item.querySelector('.faq-q');
+      const icon = item.querySelector('.faq-icon i');
+      item.classList.toggle('is-open', open);
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (icon) icon.className = open ? 'ph ph-minus' : 'ph ph-plus';
+    };
+
+    items.forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        // One at a time keeps a short list from jumping around underfoot
+        items.forEach(other => setOpen(other, other === item && willOpen));
+      });
+    });
+
+    // Reflect whatever the markup declared, so it can ship open or closed
+    items.forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      setOpen(item, btn && btn.getAttribute('aria-expanded') === 'true');
+    });
+  });
+
+
+  /* =========================================================================
+     Carousel — autoplaying, looping, driven by native scroll
+     ========================================================================= */
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const track = carousel.querySelector('[data-carousel-track]');
+    const dotsBox = carousel.querySelector('[data-carousel-dots]');
+    const prevBtn = carousel.querySelector('[data-carousel-prev]');
+    const nextBtn = carousel.querySelector('[data-carousel-next]');
+    if (!track) return;
+
+    const originals = [...track.children];
+    const count = originals.length;
+    if (!count) return;
+
+    const rtl = () => document.documentElement.getAttribute('dir') === 'rtl';
+    const interval = parseInt(getComputedStyle(carousel).getPropertyValue('--slide-ms'), 10) || 4500;
+
+    // A duplicate set makes the wrap invisible: once we pass the originals,
+    // we jump back to the identical-looking position in the first set.
+    originals.forEach(node => {
+      const clone = node.cloneNode(true);
+      clone.classList.add('carousel-clone');
+      clone.setAttribute('aria-hidden', 'true');
+      // A clone of a not-yet-revealed card would be stuck at opacity 0
+      clone.classList.remove('reveal', 'is-visible');
+      track.appendChild(clone);
+    });
+
+    // Measured rather than computed: the track has padding, so snap points
+    // are not at i * cardWidth, and this stays correct in RTL too.
+    const left = (el) => el.getBoundingClientRect().left;
+    const deltaTo = (i) => left(track.children[i]) - left(track);
+
+    const currentIndex = () => {
+      let best = 0, bestDist = Infinity;
+      for (let i = 0; i < track.children.length; i++) {
+        const d = Math.abs(left(track.children[i]) - left(track));
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      return best;
+    };
+
+    const glide = (i, smooth) => {
+      if (!track.children[i]) return;
+      track.scrollTo({
+        left: track.scrollLeft + deltaTo(i),
+        behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto'
+      });
+    };
+
+    /* ---- Dots ---- */
+    const dots = [];
+    if (dotsBox) {
+      originals.forEach((node, i) => {
+        const label = node.querySelector('h5');
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', label ? label.textContent.trim() : 'Slide ' + (i + 1));
+        dot.addEventListener('click', () => { goTo(i); restart(); });
+        dotsBox.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    const paint = () => {
+      const active = currentIndex() % count;
+      dots.forEach((dot, i) => {
+        const on = i === active;
+        dot.classList.toggle('is-active', on);
+        dot.setAttribute('aria-selected', String(on));
+      });
+    };
+
+    const goTo = (i) => { glide(((i % count) + count) % count, true); paint(); };
+
+    const advance = (delta) => {
+      let phys = currentIndex();
+      // Stepping back from the very first card: hop to the identical position
+      // in the clone set first, so there is somewhere to move back to.
+      if (delta < 0 && phys === 0) {
+        glide(count, false);
+        phys = count;
+      }
+      glide(phys + delta, true);
+      paint();
+    };
+
+    /* ---- Seamless wrap, applied only once scrolling has settled ---- */
+    let settle;
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        const phys = currentIndex();
+        if (phys >= count) glide(phys - count, false);
+        paint();
+      }, 140);
+    }, { passive: true });
+
+    /* ---- Autoplay ---- */
+    let timer = null;
+    let hovered = false;
+    let onScreen = true;
+
+    const canPlay = () => !prefersReducedMotion && !hovered && onScreen;
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+      carousel.classList.remove('is-playing');
+    };
+
+    const start = () => {
+      stop();
+      if (!canPlay()) return;
+      carousel.classList.add('is-playing');
+      timer = setInterval(() => advance(1), interval);
+    };
+
+    // Retrigger the dot's fill animation from zero
+    const restart = () => {
+      carousel.classList.remove('is-playing');
+      void carousel.offsetWidth;
+      start();
+    };
+
+    ['mouseenter', 'focusin'].forEach(evt =>
+      carousel.addEventListener(evt, () => {
+        hovered = true;
+        carousel.classList.add('is-paused');
+        stop();
+      }));
+
+    ['mouseleave', 'focusout'].forEach(evt =>
+      carousel.addEventListener(evt, () => {
+        if (evt === 'focusout' && carousel.contains(document.activeElement)) return;
+        hovered = false;
+        carousel.classList.remove('is-paused');
+        restart();
+      }));
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { advance(-1); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { advance(1); restart(); });
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); advance(rtl() ? -1 : 1); restart(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); advance(rtl() ? 1 : -1); restart(); }
+    });
+
+    // Don't burn frames animating a carousel nobody can see
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) start(); else stop();
+      }, { threshold: 0.25 }).observe(carousel);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
+    });
+
+    // Card widths change with the viewport; re-align to the current card
+    let resizeJob;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeJob);
+      const phys = currentIndex();
+      resizeJob = setTimeout(() => glide(phys, false), 150);
+    }, { passive: true });
+
+    paint();
+    start();
+  });
+
+
+  /* =========================================================================
      Gallery — filtering + lightbox
      ========================================================================= */
   const galleryGrid = document.getElementById('gallery-grid');

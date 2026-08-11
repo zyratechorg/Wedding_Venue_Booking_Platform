@@ -1,0 +1,19 @@
+<svg width="220" height="56" viewBox="0 0 220 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vowly logo">
+  <!-- Icon: single diamond ring, delicate single-weight linework -->
+  <g fill="none" stroke="#8CA278" stroke-width="1.6">
+    <!-- band -->
+    <circle cx="22" cy="34" r="12"/>
+    <!-- diamond gem sitting on top of the band -->
+    <path d="M22 8 L27 15 L22 24 L17 15 Z" stroke-linejoin="round"/>
+    <!-- facet lines on the gem -->
+    <path d="M17 15 L27 15 M22 8 L22 24" stroke-width="1"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="52" y="39"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-size="30"
+        font-weight="580"
+        letter-spacing="-0.3"
+        fill="#8CA278">Vowly</text>
+</svg>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowly | The Journal</title>
+  <meta name="description" content="Insight and planning advice from the Vowly team.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,580;1,400;1,500&family=Jost:ital,wght@0,400;0,430;0,500;0,520;1,400;1,430&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <!-- Apply saved theme/direction before first paint (prevents the flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('rtl') === 'true') {
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Vowly.</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Venues</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary">Login</a>
+        <button class="icon-btn hamburger" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div class="nav-drawer-overlay"></div>
+  <aside class="nav-drawer">
+    <div class="nav-drawer-header">
+      <div class="logo">Vowly.</div>
+      <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Venues</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div style="display: flex; gap: 1rem; margin-top: auto;">
+      <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+  </aside>
+
+  <!-- Reading progress -->
+  <div class="read-progress" aria-hidden="true"><span data-read-bar></span></div>
+
+  <main style="padding-top: var(--header-height);">
+    <article class="container" style="padding-block: 4rem;">
+
+      <p style="text-align: center; margin-bottom: 2.5rem;">
+        <a href="blog.html" class="link-underline caption" style="font-weight: 500;">
+          <i class="ph ph-arrow-left"></i> Back to the Journal
+        </a>
+      </p>
+
+      <header class="article-head">
+        <span class="caption eyebrow" data-article-category>Decor Trends</span>
+        <h1 data-article-title>The Return of Classic Elegance: 2024 Floral Trends</h1>
+        <div class="article-meta">
+          <span><i class="ph ph-user"></i><span data-article-author>Clara Chen</span></span>
+          <span><i class="ph ph-calendar-blank"></i><span data-article-date>Oct 12, 2023</span></span>
+          <span><i class="ph ph-clock"></i><span data-article-read>2 min read</span></span>
+        </div>
+      </header>
+
+      <figure class="article-hero">
+        <img src="assets/images/blog-floral-trends.jpg"
+             alt="Floral arrangements in the Grand Ballroom" data-article-hero loading="eager" fetchpriority="high">
+      </figure>
+
+      <div class="article-body" data-article-body>
+        <p class="standfirst">After a decade of wildflower meadows and deliberately undone arrangements, couples are asking for structure again — and our floral studio could not be happier about it.</p>
+
+        <p>The shift has been gradual. Two seasons ago we noticed brides arriving with mood boards full of white — not ivory, not blush, but genuine, uncompromising white. Roses, ranunculus, lisianthus. Tight, considered, and arranged with visible intent rather than the artful chaos that defined the years before.</p>
+
+        <p>It is not a rejection of the garden style so much as a correction. The loose look asked a great deal of the room around it; in a space with real architecture, it could read as untidy rather than romantic. Structure gives those rooms something to answer to.</p>
+
+        <h2>What we are actually being asked for</h2>
+
+        <p>Three requests come up again and again. Cascading greenery down the length of a long table, rather than clustered centrepieces. Structural arches that frame the ceremony without swallowing it. And a return to fragrance — stock, sweet pea, garden roses — flowers chosen for how a room smells as much as how it photographs.</p>
+
+        <ul>
+          <li>Long-table runners in place of individual arrangements</li>
+          <li>Single-variety statements: fifty stems of one flower, not five of ten</li>
+          <li>Arches built to frame, at a scale that suits the ceiling</li>
+          <li>Scent treated as part of the brief, not an accident</li>
+        </ul>
+
+        <blockquote>
+          <p>The most memorable rooms we have built this year had fewer flowers in them, not more. Restraint reads as confidence.</p>
+        </blockquote>
+
+        <h2>Working with the room</h2>
+
+        <p>The Grand Ballroom has its own opinions. Crystal and gilt do not need help, and every extra colour competes with them — which is why white and deep green work so consistently there. The Garden Pavilion is the opposite: the glass walls bring the outside in, and the arrangements can afford to be looser because the gardens are doing the structural work.</p>
+
+        <p>If there is one piece of advice worth carrying into a consultation, it is this: choose the room first, then the flowers. A scheme that is beautiful on a mood board can fight the space it lands in. Our studio will always start by walking you through the venue at the same hour of day your ceremony will fall — the light decides more than the palette does.</p>
+      </div>
+
+      <div class="article-foot">
+        <div class="article-author">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&h=200&auto=format&fit=crop&crop=faces"
+               alt="" data-article-author-image loading="lazy" width="52" height="52">
+          <div>
+            <span class="author-name" data-article-author-name>Clara Chen</span>
+            <span class="caption" data-article-author-role>Lead Floral Designer</span>
+          </div>
+        </div>
+
+        <div class="article-share">
+          <span class="caption">Share</span>
+          <a href="#" class="icon-btn social-btn" aria-label="Share on Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+          <a href="#" class="icon-btn social-btn" aria-label="Share on Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <button type="button" class="icon-btn social-btn" data-copy-link aria-label="Copy link"><i class="ph ph-link-simple"></i></button>
+        </div>
+      </div>
+    </article>
+
+    <!-- More from the Journal -->
+    <section style="background-color: var(--bg-secondary); padding-block: 6rem; border-block: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-heading" style="text-align: center; margin-bottom: 3rem;">
+          <span class="caption eyebrow">Keep Reading</span>
+          <h2>More from the Journal</h2>
+        </div>
+        <div class="grid grid-3" data-article-related></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none;">
+        <p class="caption">&copy; 2026 Vowly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+</html>
