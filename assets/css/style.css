@@ -344,6 +344,16 @@ body, p { font-size: 1rem; font-weight: 430; } /* 400-430 range */
   transform-origin: left;
 }
 
+/* Same quiet link, no hairline — colour alone carries the hover */
+.link-quiet {
+  color: var(--accent-deep);
+  transition: color 0.35s var(--ease-out);
+}
+.link-quiet:hover,
+.link-quiet:focus-visible {
+  color: var(--accent-hover);
+}
+
 /* Forms */
 .form-group {
   margin-block-end: var(--space-3);
@@ -3097,6 +3107,17 @@ body.lightbox-open { overflow: hidden; }
   }
   .season-tab[aria-selected="true"]::before { transform: scaleX(1); }
   .season-stage { aspect-ratio: 3/4; }
+}
+
+/* Between the sidebar collapse and the width where three tiles fit again, the
+   controls column only holds two — centre the orphaned third tile */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .choice-grid { grid-template-columns: repeat(2, 1fr); }
+  .choice-grid > .choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - var(--space-2) / 2);
+  }
 }
 
 /* Scroll reveal — JS adds .reveal, then .is-visible */
