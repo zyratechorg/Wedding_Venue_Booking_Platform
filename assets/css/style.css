@@ -1976,24 +1976,24 @@ main > .page-centered {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-block-end: var(--space-4);
+  margin-block-end: var(--space-3);
 }
 
 .auth-title {
   text-align: center;
   text-transform: uppercase;
-  font-size: clamp(2.1rem, 7vw, 2.9rem);
+  font-size: clamp(1.35rem, 5vw, 2rem);
   /* Uppercase serif needs the tracking opened back up, not pulled in */
-  letter-spacing: 0.005em;
-  line-height: 1.02;
-  margin-block-end: var(--space-2);
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  margin-block-end: var(--space-1);
 }
 .auth-sub {
   text-align: center;
   color: var(--text-secondary);
   max-width: 36ch;
   margin-inline: auto;
-  margin-block-end: var(--space-5);
+  margin-block-end: var(--space-4);
 }
 
 /* Password field with a reveal toggle */
