@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vowly | Blog</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -33,7 +34,8 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
+      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo"
+          width="109" height="38"></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="home2.html">Home 2</a>
@@ -57,7 +59,8 @@
   <aside class="nav-drawer">
     <!-- Drawer content -->
     <div class="nav-drawer-header">
-      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></div>
+      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38">
+      </div>
       <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
     </div>
     <nav class="nav-links">
@@ -71,78 +74,88 @@
     </nav>
 
     <a href="login.html" class="btn btn-primary drawer-cta">Login</a>
-      <div style="display: flex; gap: 1rem; margin-top: auto;">
+    <div style="display: flex; gap: 1rem; margin-top: auto;">
       <button class="icon-btn theme-toggle" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
       <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
     </div>
   </aside>
 
   <main style="padding-top: var(--header-height);">
-    <section class="container" style="padding-block: 4rem;">
-      <div class="page-header">
-        <span class="caption eyebrow">Notes &amp; Inspiration</span>
-        <h1>The Journal</h1>
-        <p class="lead">Curated insights, wedding trends, and planning advice from our experts.</p>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-header">
+          <span class="caption eyebrow">Notes &amp; Inspiration</span>
+          <h1>The Journal</h1>
+          <p class="lead">Curated insights, wedding trends, and planning advice from our experts.</p>
+        </div>
       </div>
+    </section>
 
+    <section class="container" style="padding-block: 4rem;">
       <div class="grid grid-2">
-        <article class="card" style="text-align: left; align-items: flex-start;">
+        <article class="card blog-card">
           <img src="assets/images/blog-floral-trends.jpg" alt="Floral Trends">
           <p class="caption meta"><span style="color: var(--accent-deep);">Decor Trends</span> &bull; Oct 12, 2023</p>
-          <h3 style="text-align: left; margin-bottom: 1rem;">The Return of Classic Elegance: 2024 Floral Trends</h3>
-          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: left;">Explore how couples are
+          <h3 style="margin-bottom: 1rem;">The Return of Classic Elegance: 2024 Floral Trends</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Explore how couples are
             returning to timeless white roses, cascading greenery, and structural arches for their big day.</p>
-          <a href="blog-single.html?post=floral-trends" class="link-underline" style="color: var(--text-primary); font-weight: 500;">Read
+          <a href="blog-single.html?post=floral-trends" class="link-underline"
+            style="color: var(--text-primary); font-weight: 500;">Read
             Article</a>
         </article>
 
-        <article class="card" style="text-align: left; align-items: flex-start;">
+        <article class="card blog-card">
           <img src="assets/images/blog-menu-planning.jpg" alt="Menu Planning">
           <p class="caption meta"><span style="color: var(--accent-deep);">Catering</span> &bull; Sep 28, 2023</p>
-          <h3 style="text-align: left; margin-bottom: 1rem;">Curating a Memorable Culinary Experience</h3>
-          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: left;">Our Executive Chef discusses
+          <h3 style="margin-bottom: 1rem;">Curating a Memorable Culinary Experience</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Our Executive Chef discusses
             the importance of seasonal ingredients and interactive dining stations.</p>
-          <a href="blog-single.html?post=culinary-experience" class="link-underline" style="color: var(--text-primary); font-weight: 500;">Read
+          <a href="blog-single.html?post=culinary-experience" class="link-underline"
+            style="color: var(--text-primary); font-weight: 500;">Read
             Article</a>
         </article>
 
-        <article class="card" style="text-align: left; align-items: flex-start;">
+        <article class="card blog-card">
           <img src="assets/images/blog-seasonal-weddings.jpg" alt="Seasonal Weddings" loading="lazy">
           <p class="caption meta"><span style="color: var(--accent-deep);">Planning</span> &bull; Aug 14, 2023</p>
-          <h3 style="text-align: left; margin-bottom: 1rem;">Choosing Your Season: A Year at Vowly</h3>
-          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: left;">Light, colour, and mood
+          <h3 style="margin-bottom: 1rem;">Choosing Your Season: A Year at Vowly</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Light, colour, and mood
             shift dramatically through the year. Here is how each season reads across our six venues.</p>
-          <a href="blog-single.html?post=choosing-your-season" class="link-underline" style="color: var(--text-primary); font-weight: 500;">Read
+          <a href="blog-single.html?post=choosing-your-season" class="link-underline"
+            style="color: var(--text-primary); font-weight: 500;">Read
             Article</a>
         </article>
 
-        <article class="card" style="text-align: left; align-items: flex-start;">
+        <article class="card blog-card">
           <img src="assets/images/blog-seating-plan.jpg" alt="Seating Plan" loading="lazy">
           <p class="caption meta"><span style="color: var(--accent-deep);">Planning</span> &bull; Jul 30, 2023</p>
-          <h3 style="text-align: left; margin-bottom: 1rem;">The Quiet Art of the Seating Plan</h3>
-          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: left;">Long tables or rounds,
+          <h3 style="margin-bottom: 1rem;">The Quiet Art of the Seating Plan</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Long tables or rounds,
             families together or mixed — small decisions that shape how the whole evening feels.</p>
-          <a href="blog-single.html?post=seating-plan" class="link-underline" style="color: var(--text-primary); font-weight: 500;">Read
+          <a href="blog-single.html?post=seating-plan" class="link-underline"
+            style="color: var(--text-primary); font-weight: 500;">Read
             Article</a>
         </article>
 
-        <article class="card" style="text-align: left; align-items: flex-start;">
+        <article class="card blog-card">
           <img src="assets/images/blog-venue-tour.jpg" alt="Venue Tour" loading="lazy">
           <p class="caption meta"><span style="color: var(--accent-deep);">Advice</span> &bull; Jun 18, 2023</p>
-          <h3 style="text-align: left; margin-bottom: 1rem;">Twelve Questions to Ask on a Venue Tour</h3>
-          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: left;">The practical things couples
+          <h3 style="margin-bottom: 1rem;">Twelve Questions to Ask on a Venue Tour</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">The practical things couples
             forget to ask — noise curfews, supplier access, wet-weather plans, and who sets up.</p>
-          <a href="blog-single.html?post=venue-tour-questions" class="link-underline" style="color: var(--text-primary); font-weight: 500;">Read
+          <a href="blog-single.html?post=venue-tour-questions" class="link-underline"
+            style="color: var(--text-primary); font-weight: 500;">Read
             Article</a>
         </article>
 
-        <article class="card" style="text-align: left; align-items: flex-start;">
+        <article class="card blog-card">
           <img src="assets/images/blog-wedding-lighting.jpg" alt="Wedding Lighting" loading="lazy">
           <p class="caption meta"><span style="color: var(--accent-deep);">Design</span> &bull; May 22, 2023</p>
-          <h3 style="text-align: left; margin-bottom: 1rem;">Lighting: The Detail Everyone Feels</h3>
-          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: left;">Nobody comments on the
+          <h3 style="margin-bottom: 1rem;">Lighting: The Detail Everyone Feels</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Nobody comments on the
             lighting, yet it decides how every photograph looks and how late your guests stay.</p>
-          <a href="blog-single.html?post=wedding-lighting" class="link-underline" style="color: var(--text-primary); font-weight: 500;">Read
+          <a href="blog-single.html?post=wedding-lighting" class="link-underline"
+            style="color: var(--text-primary); font-weight: 500;">Read
             Article</a>
         </article>
       </div>
@@ -214,10 +227,51 @@
       </div>
     </section>
   </main>
-
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-bottom" style="border-top: none;">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;"><img
+              src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
+          <p class="caption" style="margin-bottom: 1rem; max-width: 300px; text-align: start;">Redefining luxury
+            celebrations with breathtaking venues and impeccable service.</p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo" style="font-size: 1.5rem;"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo" style="font-size: 1.5rem;"></i></a>
+            <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul class="footer-links">
+            <li><a href="services.html">Venues</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="blog.html">Journal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Newsletter</h5>
+          <p class="caption" style="text-align: start;">Subscribe for inspiration and exclusive offers.</p>
+          <!-- Newsletter Integration Placeholder -->
+          <form style="margin-top: 1rem; display: flex; gap: 0.5rem;" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Email Address" class="form-control"
+              style="padding: 0.5rem; font-size: 0.875rem;" required aria-label="Email Address">
+            <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
         <p class="caption">&copy; 2026 Vowly. All rights reserved.</p>
       </div>
     </div>

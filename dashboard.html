@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vowly | Couple Dashboard</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,580;1,400;1,500&family=Jost:ital,wght@0,400;0,430;0,500;0,520;1,400;1,430&display=swap" rel="stylesheet">
@@ -18,6 +19,10 @@
       min-height: calc(100vh - var(--header-height));
       position: relative;
     }
+
+    /* A grid item defaults to min-width: auto, which lets one wide child (a
+       table, a long unbroken string) stretch the whole layout past the viewport */
+    .dashboard-content { min-width: 0; }
 
     .dashboard-sidebar {
       display: flex;
@@ -215,6 +220,87 @@
 
     .panel-sm { padding: 1.5rem; }
 
+    /* --- Overview welcome banner --- */
+    .welcome-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-block-end: 2rem;
+      padding: 2.25rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(120% 140% at 100% 0%, var(--accent-wash), transparent 60%),
+        var(--bg-secondary);
+      box-shadow: var(--shadow);
+    }
+    .welcome-eyebrow {
+      display: block;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-block-end: 0.6rem;
+    }
+    .welcome-banner-copy { min-width: 0; }
+    .welcome-banner-copy h2 {
+      text-align: start;
+      margin-block-end: 0.35rem;
+      font-size: clamp(1.75rem, 3vw, 2.375rem);
+    }
+    .welcome-banner-copy > p {
+      color: var(--text-secondary);
+      margin-block-end: 1.5rem;
+    }
+    .welcome-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    /* The countdown reads as a single figure, so it gets its own quiet plate */
+    .welcome-countdown {
+      flex: 0 0 auto;
+      text-align: center;
+      padding: 1.25rem 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-primary);
+    }
+    .welcome-countdown-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 3.25rem);
+      line-height: 1;
+      color: var(--accent-deep);
+    }
+    .welcome-countdown-label {
+      display: block;
+      margin-block-start: 0.4rem;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) {
+      .welcome-banner {
+        padding: 1.5rem;
+        gap: 1.5rem;
+      }
+      .welcome-countdown {
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 1rem;
+      }
+      .welcome-countdown-value,
+      .welcome-countdown-label { display: inline-block; margin: 0; }
+      .welcome-banner-actions .btn { flex: 1 1 auto; }
+    }
+
     .stat-card {
       text-align: left;
       align-items: flex-start;
@@ -282,6 +368,107 @@
     }
     .activity-list li:last-child { border-bottom: 0; }
     .activity-list li:hover { background-color: var(--accent-wash); }
+
+    /* ===================== Venue availability calendar ==================== */
+    .calendar { padding: var(--space-3); }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
+    }
+    .cal-title {
+      margin: 0;
+      text-align: start;
+      font-size: 1.5rem;
+      letter-spacing: 0.01em;
+    }
+    .cal-nav { display: flex; align-items: center; gap: 0.35rem; }
+    .cal-btn {
+      height: 38px;
+      min-width: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft);
+    }
+    .cal-btn:hover:not(:disabled) {
+      background-color: var(--accent-wash);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .cal-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .cal-today-btn {
+      padding-inline: 0.9rem;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    /* The carets point the other way once the page flips */
+    [dir="rtl"] .cal-nav .ph-caret-left,
+    [dir="rtl"] .cal-nav .ph-caret-right { transform: scaleX(-1); }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .cal-wd {
+      padding-block: 0.5rem;
+      text-align: center;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+    .cal-cell { min-height: 46px; }
+    .cal-day {
+      display: grid;
+      place-items: center;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background-color: transparent;
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+    }
+    .cal-day:hover:not(:disabled) { background-color: var(--accent-wash); }
+    .cal-day:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-wash);
+    }
+    .cal-day:disabled { color: var(--text-muted); opacity: 0.45; cursor: default; }
+    /* Today is outlined in champagne; a picked date fills with sage */
+    .cal-day.is-today { border-color: var(--gold); font-weight: 500; }
+    .cal-day.is-selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      font-weight: 500;
+    }
+
+    .cal-readout {
+      margin: 0;
+      margin-block-start: 1.25rem;
+      padding-block-start: 1rem;
+      border-top: 1px solid var(--border-color);
+      text-align: start;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    .cal-readout strong { color: var(--text-primary); font-weight: 500; }
 
     .payment-table { width: 100%; border-collapse: collapse; text-align: left; }
     .payment-table th {
@@ -370,6 +557,72 @@
 
       body.dash-open { overflow: hidden; }
     }
+
+/* ============ 360: forms go full-bleed, one control per row ============= */
+    @media (max-width: 600px) {
+      /* A 3rem inset leaves only ~216px of usable width on a 360 screen */
+      .dashboard-pane .panel { padding: var(--space-3); }
+      /* The composer's send button is a flex sibling, so keep this to the
+         validated forms — Update Request, Profile, Password */
+      .dashboard-pane .needs-validation .btn[type="submit"] { width: 100%; }
+
+      /* Seven columns in ~280px: trim the chrome, keep the tap targets */
+      .calendar { padding: var(--space-2); }
+      .cal-head { margin-block-end: 1rem; }
+      .cal-title { font-size: 1.25rem; }
+      .cal-grid { gap: 2px; }
+      .cal-wd { font-size: 0.5625rem; letter-spacing: 0.04em; }
+      .cal-cell { min-height: 40px; }
+      .cal-day { font-size: 0.875rem; }
+    }
+
+/* ============ 360: the payment table stacks into labelled cards ========= */
+    /* Four columns plus a status pill cannot fit a 360px viewport, so each row
+       becomes its own block with the column name inlined as the label. */
+    @media (max-width: 600px) {
+      .payment-table,
+      .payment-table tbody,
+      .payment-table tr,
+      .payment-table td {
+        display: block;
+        width: 100%;
+      }
+      /* Headings move into ::before labels, but stay for screen readers */
+      .payment-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .payment-table tr {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding-inline: 1rem;
+        margin-bottom: 1rem;
+      }
+      .payment-table tr:last-child { margin-bottom: 0; }
+      .payment-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        text-align: end;
+      }
+      .payment-table td:last-child { border-bottom: 0; }
+      .payment-table td::before {
+        content: attr(data-label);
+        flex: none;
+        text-align: start;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--text-muted);
+      }
+    }
   </style>
   <!-- Apply saved theme/direction before first paint (prevents the flash) -->
   <script>
@@ -436,8 +689,23 @@
 
         <!-- 1. Overview -->
         <section id="overview" class="dashboard-pane active">
-          <h2 style="text-align: left; margin-bottom: 2rem;">Welcome, Emma & James</h2>
-          
+          <div class="welcome-banner">
+            <div class="welcome-banner-copy">
+              <span class="welcome-eyebrow">Your Wedding Dashboard</span>
+              <h2>Welcome, Emma &amp; James</h2>
+              <p>The Grand Ballroom &middot; Saturday, 12 October 2024</p>
+              <div class="welcome-banner-actions">
+                <a href="#request" class="btn btn-primary" data-dash-goto="request">View Booking Request</a>
+                <a href="#messages" class="btn btn-outline" data-dash-goto="messages">Message Your Planner</a>
+              </div>
+            </div>
+            <div class="welcome-countdown" aria-label="245 days until your wedding">
+              <span class="welcome-countdown-value">245</span>
+              <span class="welcome-countdown-label">Days to go</span>
+            </div>
+          </div>
+
+
           <div class="grid grid-3" style="margin-bottom: 2rem;">
             <div class="card stat-card">
               <span class="caption">Booking Status</span>
@@ -476,9 +744,8 @@
           <h2 style="text-align: left; margin-bottom: 1rem;">Venue Availability</h2>
           <p class="lead" style="text-align: left; margin-bottom: 2rem;">Check open dates for your preferred venue.</p>
           
-          <div class="panel" style="min-height: 400px; display: flex; align-items: center; justify-content: center;" id="calendar-mock">
-            <!-- Populated by dashboard.js placeholder -->
-          </div>
+          <!-- Month grid is rendered by dashboard.js -->
+          <div class="panel calendar" id="venue-calendar"></div>
         </section>
 
         <!-- 3. My Booking Request -->
@@ -487,7 +754,7 @@
           <p class="lead" style="text-align: left; margin-bottom: 2rem;">Review and edit your initial inquiry details.</p>
           
           <form class="needs-validation" novalidate>
-            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="field-row">
               <div class="form-group" style="margin: 0;">
                 <label class="form-label" for="req_date">Requested Date</label>
                 <input type="date" id="req_date" class="form-control" value="2024-10-12" required>
@@ -580,22 +847,22 @@
             </thead>
             <tbody>
               <tr>
-                <td>Deposit (20%)</td>
-                <td>$3,000</td>
-                <td>Upon Signing</td>
-                <td><span class="status-badge status-pending">Pending</span></td>
+                <td data-label="Installment">Deposit (20%)</td>
+                <td data-label="Amount">$3,000</td>
+                <td data-label="Due Date">Upon Signing</td>
+                <td data-label="Status"><span class="status-badge status-pending">Pending</span></td>
               </tr>
               <tr>
-                <td>Milestone 1</td>
-                <td>$6,000</td>
-                <td>6 Months Prior</td>
-                <td><span class="status-badge" style="background: #E2E3E5; color: #383D41;">Upcoming</span></td>
+                <td data-label="Installment">Milestone 1</td>
+                <td data-label="Amount">$6,000</td>
+                <td data-label="Due Date">6 Months Prior</td>
+                <td data-label="Status"><span class="status-badge" style="background: #E2E3E5; color: #383D41;">Upcoming</span></td>
               </tr>
               <tr>
-                <td>Final Balance</td>
-                <td>$6,000</td>
-                <td>1 Month Prior</td>
-                <td><span class="status-badge" style="background: #E2E3E5; color: #383D41;">Upcoming</span></td>
+                <td data-label="Installment">Final Balance</td>
+                <td data-label="Amount">$6,000</td>
+                <td data-label="Due Date">1 Month Prior</td>
+                <td data-label="Status"><span class="status-badge" style="background: #E2E3E5; color: #383D41;">Upcoming</span></td>
               </tr>
             </tbody>
           </table>

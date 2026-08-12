@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vowly | Real Weddings Gallery</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <meta name="description"
     content="Get inspired by real weddings hosted at Vowly. Filter by venue, season, and style to find your aesthetic.">
 
@@ -58,6 +59,37 @@
       color: var(--on-accent);
       box-shadow: 0 6px 16px -8px rgba(93, 115, 73, 0.6);
     }
+
+    /* Once the chips wrap, the pill radius reads as a blob — square it off
+       and let the bar span the column instead */
+    @media (max-width: 640px) {
+      .filter-bar {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        margin-bottom: 2.5rem;
+      }
+    }
+
+    /* Phones: an even two-column board, bookended by All and Winter */
+    @media (max-width: 480px) {
+      .filter-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.375rem;
+        padding: 0.375rem;
+      }
+
+      .filter-btn {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+      }
+
+      .filter-btn[data-filter="all"],
+      .filter-btn[data-filter="winter"] {
+        grid-column: 1 / -1;
+      }
+    }
   </style>
   <!-- Apply saved theme/direction before first paint (prevents the flash) -->
   <script>
@@ -79,7 +111,8 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
+      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo"
+          width="109" height="38"></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="home2.html">Home 2</a>
@@ -102,7 +135,8 @@
   <div class="nav-drawer-overlay"></div>
   <aside class="nav-drawer">
     <div class="nav-drawer-header">
-      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></div>
+      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38">
+      </div>
       <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
     </div>
     <nav class="nav-links">
@@ -123,13 +157,17 @@
   </aside>
 
   <main style="padding-top: var(--header-height);">
-    <section class="container" style="padding-block: 4rem;">
-      <div class="page-header">
-        <span class="caption eyebrow">The Journal of Celebrations</span>
-        <h1>Real Weddings</h1>
-        <p class="lead">Get inspired by the beautiful stories brought to life at Vowly.</p>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-header">
+          <span class="caption eyebrow">The Journal of Celebrations</span>
+          <h1>Real Weddings</h1>
+          <p class="lead">Get inspired by the beautiful stories brought to life at Vowly.</p>
+        </div>
       </div>
+    </section>
 
+    <section class="container" style="padding-block: 4rem;">
       <!-- Filters -->
       <div class="filter-bar" id="gallery-filters" role="group" aria-label="Filter weddings by venue or season">
         <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
@@ -327,7 +365,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
+          <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;"><img
+              src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
           <p class="caption" style="margin-bottom: 1rem; max-width: 300px; text-align: start;">Redefining luxury
             celebrations with breathtaking venues and impeccable service.</p>
           <div style="display: flex; gap: 1rem;">
@@ -357,6 +396,7 @@
         <div class="footer-col">
           <h5>Newsletter</h5>
           <p class="caption" style="text-align: start;">Subscribe for inspiration and exclusive offers.</p>
+          <!-- Newsletter Integration Placeholder -->
           <form style="margin-top: 1rem; display: flex; gap: 0.5rem;" onsubmit="event.preventDefault();">
             <input type="email" placeholder="Email Address" class="form-control"
               style="padding: 0.5rem; font-size: 0.875rem;" required aria-label="Email Address">

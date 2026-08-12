@@ -83,6 +83,12 @@
                  0 40px 72px -32px rgba(0, 0, 0, 0.7);
 }
 
+/* Tells the browser which palette to paint native UI with — date pickers,
+   select popups, scrollbars. Without it the calendar icon stays near-black
+   and disappears against the dark inputs. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
 /* Reset & Base */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -308,9 +314,9 @@ body, p { font-size: 1rem; font-weight: 430; } /* 400-430 range */
   color: var(--text-primary);
 }
 .btn-outline:hover {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-primary);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
@@ -365,6 +371,14 @@ body, p { font-size: 1rem; font-weight: 430; } /* 400-430 range */
 .form-control::placeholder {
   color: var(--text-muted);
 }
+/* The icon itself follows color-scheme; this only adds the click affordance */
+.form-control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.3s var(--ease-soft);
+}
+.form-control:hover::-webkit-calendar-picker-indicator,
+.form-control:focus::-webkit-calendar-picker-indicator { opacity: 1; }
 .form-control:hover {
   border-color: color-mix(in srgb, var(--text-muted) 60%, var(--border-color));
 }
@@ -373,6 +387,21 @@ body, p { font-size: 1rem; font-weight: 430; } /* 400-430 range */
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-wash);
 }
+/* Paired fields: side by side on tablet and up, stacked on phones — squeezing
+   two controls into 360px truncates the select and wraps every label.
+   Named field-row, not form-row: that name is already the login page's
+   remember-me / forgot-password flex row further down this file. */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+.field-row > .form-group { margin-block-end: 0; }
+@media (max-width: 768px) {
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+}
+
 .form-error {
   color: #C0453F;
   font-size: 0.75rem;
@@ -406,11 +435,32 @@ section {
 /* Grid & Cards */
 .grid {
   display: grid;
-  gap: var(--space-4);
+  --grid-gap: var(--space-4);
+  gap: var(--grid-gap);
 }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* Three-up card rows: 3 across on laptop/desktop (1024 & 1440), 2 across on
+   tablet with a lone trailing card centred, one per row on phones. */
+@media (max-width: 1023px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last card would otherwise stretch across the full row */
+  .grid-3 > :last-child:nth-child(odd):not(:first-child) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--grid-gap)) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid-3 > :last-child:nth-child(odd):not(:first-child) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: 100%;
+  }
+}
 
 .card {
   position: relative;
@@ -447,6 +497,11 @@ section {
 .card > * { /* Share a baseline / layout */
   text-align: center;
 }
+/* Cards in a grid row already stretch to a common height, so pushing the link
+   down lands every "Read Article" on the same line regardless of copy length */
+.blog-card .link-underline {
+  margin-block-start: auto;
+}
 .card img {
   width: 100%;
   aspect-ratio: 4/3;
@@ -459,6 +514,18 @@ section {
 .card:hover img {
   transform: scale(1.025);
   filter: saturate(1.06) contrast(1.02);
+}
+
+.venue-card h3 {
+  min-height: 2.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-end: var(--space-2);
+}
+
+.venue-card .btn {
+  margin-top: auto;
 }
 
 /* Feature tile — the bordered icon panels */
@@ -477,8 +544,83 @@ section {
 .feature-tile i {
   transition: transform 0.5s var(--ease-out);
 }
+/* Numbered variant — the step number stands in for the icon */
+.step-tile { text-align: center; }
+.step-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin-block-end: var(--space-2);
+}
 .feature-tile:hover i {
   transform: translateY(-2px) scale(1.06);
+}
+
+/* Run of the day — hairline rows, serif times, nothing else */
+.runsheet {
+  list-style: none;
+  max-width: 46rem;
+  margin-inline: auto;
+  border-block-start: 1px solid var(--hairline);
+}
+.runsheet li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--hairline);
+}
+.runsheet-time {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent-deep);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.runsheet h5 {
+  text-align: start;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-block-end: 6px;
+}
+.runsheet p {
+  color: var(--text-secondary);
+  margin-block-end: 0;
+}
+.runsheet-note {
+  max-width: 46rem;
+  margin: var(--space-2) auto 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+/* Inside the summary card the rows sit tighter, and each one animates in as
+   the schedule is recalculated */
+.estimate-card .runsheet {
+  max-width: none;
+  margin-block-end: var(--space-4);
+}
+.estimate-card .runsheet li {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  animation: lineIn 0.4s var(--ease-out) both;
+}
+.estimate-card .runsheet-time { font-size: 1.125rem; }
+.estimate-card .runsheet p { font-size: 0.875rem; }
+@media (max-width: 600px) {
+  .runsheet li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
 }
 
 /* Panel — a raised surface for forms and grouped content */
@@ -520,6 +662,40 @@ section {
   color: var(--text-muted);
 }
 
+/* Contact page — form beside the details, stacked from tablet down */
+.contact-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Contact column — centred, so the icon stacks above its label rather than
+   hanging off the side of a centred text block */
+.contact-info { text-align: center; }
+.contact-info .contact-list { margin-block-end: var(--space-4); }
+.contact-info .contact-list li {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+}
+.contact-info .contact-list li i {
+  font-size: 1.375rem;
+  margin-block-start: 0;
+}
+.contact-info .contact-list h5 { margin-block-end: 4px; }
+.social-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-block-end: var(--space-5);
+}
+
 /* Outlined circular icon button (social) */
 .social-btn {
   background-color: var(--bg-secondary);
@@ -531,25 +707,36 @@ section {
   color: var(--on-accent);
 }
 
-/* Map / embed placeholder */
-.map-placeholder {
+/* Embedded map */
+.map-embed {
   width: 100%;
-  height: 260px;
+  height: 280px;
   border-radius: var(--radius-lg);
-  border: 1px dashed var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+}
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* A white map in a dark page is jarring — invert it back to a dark palette */
+[data-theme="dark"] .map-embed iframe {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.75) brightness(0.95);
+}
+
+/* Inner page hero — a quiet tinted band so the title reads as a separate
+   layer from the content that follows it */
+.page-hero {
+  padding-block: var(--space-6) var(--space-5);
   background:
-    repeating-linear-gradient(45deg, transparent, transparent 12px, var(--accent-wash) 12px, var(--accent-wash) 13px),
+    radial-gradient(80% 120% at 50% 0%, var(--accent-wash), transparent 70%),
     var(--bg-secondary);
+  border-block-end: 1px solid var(--border-color);
 }
-.map-placeholder .caption {
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.75rem;
-}
+.page-hero .page-header { margin-block-end: 0; }
 
 /* Inner page header */
 .page-header {
@@ -596,7 +783,12 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  text-align: center;
 }
+/* The spec list keeps its full width so the hairlines still span the panel */
+.split-panel .split-body .spec-list { align-self: stretch; }
+.split-panel .split-body .spec-list li { justify-content: center; }
 /* Alternating rows flip only once there are two real columns */
 @media (min-width: 900px) {
   .split-panel.is-reversed .split-media { order: 2; }
@@ -929,11 +1121,11 @@ section {
 
 /* Pull quote / testimonial */
 .quote-card {
-  align-items: flex-start;
-  text-align: start;
+  align-items: center;
+  text-align: center;
   padding: var(--space-5) var(--space-4);
 }
-.quote-card > * { text-align: start; }
+.quote-card > * { text-align: center; }
 .quote-card .ph-quotes {
   font-size: 1.75rem;
   color: var(--gold);
@@ -950,12 +1142,13 @@ section {
 }
 .quote-attrib {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: var(--space-2);
   margin-block-start: auto;
 }
 .quote-attrib h6 {
-  text-align: start;
+  text-align: center;
   margin-block-end: 2px;
 }
 .quote-attrib .caption {
@@ -964,15 +1157,21 @@ section {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.75rem;
+  text-align: center;
 }
 
-/* Couple portrait beside the attribution */
-.quote-avatar {
+/* Couple portrait beside the attribution.
+   Scoped to .quote-card so it outranks `.card img`, which would otherwise
+   stretch it to the full card width at a 4:3 crop with a 6px radius. */
+.quote-card .quote-avatar {
   flex: 0 0 auto;
-  width: 54px;
-  height: 54px;
+  width: 68px;
+  height: 68px;
+  aspect-ratio: auto;
+  margin-block-end: 0;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
   /* Hairline, then a ground-coloured gap, then a gilt ring */
   box-shadow:
     0 0 0 1px var(--border-color),
@@ -1545,52 +1744,52 @@ body.drawer-open .nav-drawer {
   transform: translateY(-2px);
 }
 
-/* Story hero — a shorter, bottom-anchored variant */
-.story-hero {
-  position: relative;
-  height: 68vh;
-  min-height: 420px;
-  display: flex;
-  align-items: flex-end;
-  padding-block: 0 var(--space-6);
-  overflow: hidden;
-  border-radius: 0;
+/* Back to top — parked in the trailing corner, out until you have scrolled */
+.to-top {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease-soft), transform 0.4s var(--ease-out),
+              visibility 0.4s, background-color 0.35s var(--ease-soft),
+              border-color 0.35s var(--ease-soft), color 0.35s var(--ease-soft);
 }
-.story-hero .hero-media::after {
-  background: linear-gradient(to top, rgba(16, 17, 19, 0.88) 0%, rgba(16, 17, 19, 0.35) 45%, rgba(16, 17, 19, 0.1) 100%);
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
-.story-hero .container { position: relative; z-index: 2; }
-.story-hero-content { text-align: start; color: #fff; }
-.story-hero-content h1 {
-  color: #fff;
-  text-align: start;
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
-  margin-block-end: var(--space-2);
+.to-top:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-2px);
 }
-.story-hero-content .meta {
-  color: rgba(255, 255, 255, 0.78);
-  margin-block-end: 0;
+.to-top:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
 }
-
-/* Definition list inside a spec panel */
-.detail-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.detail-list li {
-  padding-block: var(--space-2);
-  border-block-end: 1px solid var(--hairline);
-}
-.detail-list li:last-child { border-block-end: 0; }
-.detail-list .caption {
-  display: block;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.6875rem;
-  color: var(--text-muted);
-  margin-block-end: 2px;
+@media (max-width: 600px) {
+  .to-top {
+    inset-block-end: var(--space-3);
+    inset-inline-end: var(--space-3);
+    width: 42px;
+    height: 42px;
+  }
 }
 
 /* Scroll cue */
@@ -1699,6 +1898,12 @@ body.drawer-open .nav-drawer {
   letter-spacing: 0.18em;
   color: var(--text-muted);
   margin-block-end: var(--space-3);
+}
+/* The 38px mark opens a column where the others open with a 12px heading whose
+   line box is only 14.4px tall. Centre of the mark sits ~19px down, centre of a
+   heading ~7px, so lift it by the difference to share one optical line. */
+.footer-col .logo {
+  margin-block-start: -12px;
 }
 .footer-links {
   list-style: none;
@@ -2709,14 +2914,18 @@ body.lightbox-open { overflow: hidden; }
    ========================================================================= */
 .seasons {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  gap: var(--space-5);
   align-items: center;
 }
 
 .season-tabs {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  /* Stretch the tabs alone — stretching the ratio-sized stage widens it past
+     its track and overflows the container */
+  align-self: stretch;
   list-style: none;
   border-inline-start: 1px solid var(--border-color);
 }
@@ -2764,6 +2973,8 @@ body.lightbox-open { overflow: hidden; }
 
 .season-stage {
   position: relative;
+  align-self: center;
+  max-width: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lift);
@@ -2788,7 +2999,12 @@ body.lightbox-open { overflow: hidden; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 11, 12, 0.72), rgba(10, 11, 12, 0.1) 55%, transparent);
+  background: linear-gradient(to top,
+    rgba(10, 11, 12, 0.92) 0%,
+    rgba(10, 11, 12, 0.78) 30%,
+    rgba(10, 11, 12, 0.45) 55%,
+    rgba(10, 11, 12, 0.12) 78%,
+    transparent 100%);
   pointer-events: none;
 }
 
@@ -2799,6 +3015,7 @@ body.lightbox-open { overflow: hidden; }
   z-index: 1;
   padding: var(--space-4);
   color: #fff;
+  text-shadow: 0 1px 12px rgba(10, 11, 12, 0.55);
 }
 .season-panel[hidden] { display: none; }
 .season-panel {
@@ -2815,12 +3032,12 @@ body.lightbox-open { overflow: hidden; }
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
 .season-caption p {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.94);
   max-width: 46ch;
   margin-block-end: var(--space-3);
 }
 .season-caption .meta {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.8);
   margin-block-end: var(--space-2);
 }
 
@@ -2855,6 +3072,7 @@ body.lightbox-open { overflow: hidden; }
   .seasons { grid-template-columns: 1fr; gap: var(--space-4); }
   .season-tabs {
     flex-direction: row;
+    justify-content: flex-start;
     overflow-x: auto;
     border-inline-start: 0;
     border-block-end: 1px solid var(--border-color);
@@ -2928,8 +3146,8 @@ body.lightbox-open { overflow: hidden; }
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .hero-split { flex-direction: column; padding-top: var(--header-height); }
-  .hero-split-copy { padding: var(--space-6) var(--space-3); }
+  .hero-split { flex-direction: column; padding-top: var(--header-height); min-height: 0; }
+  .hero-split-copy { flex: none; padding: var(--space-5) var(--space-3); }
   .hero-split-copy::after { display: none; }
   .hero-split-media { min-height: 45vh; flex: none; }
 }
@@ -2939,13 +3157,10 @@ body.lightbox-open { overflow: hidden; }
   h1 { font-size: clamp(2.75rem, 11vw, 3.5rem); }
   h2 { font-size: clamp(2rem, 8vw, 2.75rem); }
   .lead { font-size: 1.125rem; }
+  /* Two columns still read well here — the single stack starts on phones */
   .footer-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: var(--space-4);
-  }
-  .footer-col h5 {
-    text-align: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5) var(--space-4);
   }
   .card {
     padding: var(--space-3);
@@ -2954,6 +3169,26 @@ body.lightbox-open { overflow: hidden; }
   .scroll-strip { padding-inline: var(--space-3); }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
+  .hero-split-copy { padding: var(--space-4) var(--space-3); }
+  /* Season tabs fit the row here, so centre them instead of left-hugging */
+  .season-tabs { justify-content: center; }
+  .season-tab { text-align: center; }
+}
+
+/* Four tabs no longer fit one row — wrap them into a 2x2 grid */
+@media (max-width: 480px) {
+  .season-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    overflow-x: visible;
+  }
+  .season-tab { padding: var(--space-2); }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-4);
+  }
+  .footer-col h5 { text-align: center; }
 }
 
 /* Motion preferences */

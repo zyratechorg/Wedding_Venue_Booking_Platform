@@ -1,5 +1,39 @@
 document.addEventListener('DOMContentLoaded', () => {
   /* =========================================================================
+     Back to top — created here rather than repeated in every page's markup,
+     since without JS the button would do nothing anyway
+     ========================================================================= */
+  const toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = '<i class="ph ph-arrow-up" aria-hidden="true"></i>';
+  document.body.appendChild(toTop);
+
+  const SHOW_AFTER = 600;
+  let toTopTicking = false;
+
+  const paintToTop = () => {
+    toTop.classList.toggle('is-visible', window.scrollY > SHOW_AFTER);
+    toTopTicking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!toTopTicking) { requestAnimationFrame(paintToTop); toTopTicking = true; }
+  }, { passive: true });
+
+  toTop.addEventListener('click', () => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    // Send focus back to the top of the document, not just the pixels
+    const firstLink = document.querySelector('header a.logo');
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  });
+
+  paintToTop();
+
+
+  /* =========================================================================
      Theme Toggle (Dark/Light)
      ========================================================================= */
   const themeToggles = document.querySelectorAll('.theme-toggle');
@@ -772,6 +806,103 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }
+  }
+
+
+  /* =========================================================================
+     Run of the Day — the schedule rewrites itself from the chosen options.
+     The default schedule is in the HTML, so it still reads without JS.
+     ========================================================================= */
+  const runsheet = document.querySelector('[data-runsheet]');
+
+  if (runsheet) {
+    const list = runsheet.querySelector('[data-run-list]');
+    const spanEl = runsheet.querySelector('[data-run-span]');
+    const subEl = runsheet.querySelector('[data-run-sub]');
+    const noteEl = runsheet.querySelector('[data-run-note]');
+    const noteIcon = runsheet.querySelector('[data-run-note-icon]');
+    const noteText = runsheet.querySelector('[data-run-note-text]');
+
+    const CEREMONY = 30;   // the vows themselves, held constant
+    const ARRIVAL = 30;    // doors open this far ahead of the ceremony
+
+    // Minutes past midnight → "7:00 pm". Values past 1440 wrap into the small hours.
+    const clock = (mins) => {
+      const total = ((mins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(total / 60);
+      const suffix = h24 >= 12 ? 'pm' : 'am';
+      const h = h24 % 12 === 0 ? 12 : h24 % 12;
+      return h + ':' + String(total % 60).padStart(2, '0') + ' ' + suffix;
+    };
+
+    const picked = (name) => runsheet.querySelector('input[name="' + name + '"]:checked');
+
+    const render = () => {
+      const start = picked('run-start');
+      const drinks = picked('run-drinks');
+      const dinner = picked('run-dinner');
+      const end = picked('run-end');
+      if (!start || !drinks || !dinner || !end) return;
+
+      const startAt = Number(start.value);
+      const drinksAt = startAt + CEREMONY;
+      const dinnerAt = drinksAt + Number(drinks.value);
+      const danceAt = dinnerAt + Number(dinner.value);
+      const endAt = Number(end.value);
+
+      const rows = [
+        ['Guests Arrive', startAt - ARRIVAL,
+          'Parking, the entrance hall, and a drink in hand before anyone is asked to sit down.'],
+        ['Ceremony', startAt,
+          'Thirty minutes, give or take. We hold the room quiet from ten to the hour.'],
+        ['Drinks &amp; Photographs', drinksAt,
+          'Canapés on the lawn while we turn the room behind you.'],
+        ['Dinner', dinnerAt, dinner.dataset.line],
+        ['First Dance', danceAt,
+          'The lights drop by about forty percent, and the evening changes gear.'],
+        ['Send-off', endAt,
+          'Something hot and unpretentious, then sparklers at the door.']
+      ];
+
+      list.innerHTML = rows.map(([label, at, copy]) => `
+        <li>
+          <span class="runsheet-time">${clock(at)}</span>
+          <div>
+            <h5>${label}</h5>
+            <p>${copy}</p>
+          </div>
+        </li>`).join('');
+
+      spanEl.textContent = clock(startAt - ARRIVAL) + ' – ' + clock(endAt);
+      subEl.textContent = dinner.dataset.label.replace(/^./, c => c.toUpperCase()) +
+        ' after ' + drinks.dataset.label + ', with ' + end.dataset.label + '.';
+
+      // How much of the night is left for dancing once dinner clears
+      const dancing = endAt - danceAt;
+
+      if (dancing < 120) {
+        noteEl.setAttribute('data-state', 'warn');
+        noteIcon.className = 'ph ph-warning-circle';
+        noteText.textContent = 'That leaves under two hours of dancing. A later licence or a shorter ' +
+          'reception would give the evening more room.';
+      } else if (danceAt < 18 * 60) {
+        noteEl.setAttribute('data-state', 'warn');
+        noteIcon.className = 'ph ph-info';
+        noteText.textContent = 'Dinner clears before six, so the dancing starts in daylight. ' +
+          'Most couples add a second course or lengthen the reception.';
+      } else {
+        noteEl.setAttribute('data-state', 'ok');
+        noteIcon.className = 'ph ph-check-circle';
+        noteText.textContent = 'A comfortable shape — dinner sits down in good light, with ' +
+          Math.floor(dancing / 60) + ' hours on the dance floor.';
+      }
+    };
+
+    runsheet.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.addEventListener('change', render);
+    });
+
+    render();
   }
 
 

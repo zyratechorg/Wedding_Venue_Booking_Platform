@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vowly | Luxury Wedding Venue Booking Platform - Home 2</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <meta name="description"
     content="Discover and book the perfect luxury wedding venue with Vowly. Browse elegant halls, signature packages, and real weddings.">
 
@@ -36,7 +37,8 @@
   <!-- Navigation (Identical) -->
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
+      <a href="index.html" class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo"
+          width="109" height="38"></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="home2.html" class="active">Home 2</a>
@@ -59,7 +61,8 @@
   <div class="nav-drawer-overlay"></div>
   <aside class="nav-drawer">
     <div class="nav-drawer-header">
-      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></div>
+      <div class="logo"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38">
+      </div>
       <button class="icon-btn nav-drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
     </div>
     <nav class="nav-links">
@@ -83,14 +86,14 @@
     <!-- Hero Section (Split Screen) -->
     <section class="hero-split">
       <div class="hero-split-copy">
-        <div>
-          <span class="caption eyebrow is-start">The Modern Celebration</span>
-          <h1 style="text-align: left; font-size: clamp(3rem, 5vw, 4.5rem);">A Canvas for Your Love Story</h1>
-          <p class="lead" style="text-align: left; margin-bottom: 2rem;">Discover breathtaking spaces and seamless
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%;">
+          <span class="caption eyebrow">The Modern Celebration</span>
+          <h1 style="text-align: center; font-size: clamp(3rem, 5vw, 4.5rem);">A Canvas for Your Love Story</h1>
+          <p class="lead" style="text-align: center; margin-bottom: 2rem;">Discover breathtaking spaces and seamless
             planning tailored for the modern couple.</p>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="services.html" class="btn btn-primary">Find Your Venue</a>
-            <a href="contact.html" class="btn btn-outline">Book a Tour</a>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; width: 100%;">
+            <a href="services.html" class="btn btn-primary" style="min-width: 200px;">Find Your Venue</a>
+            <a href="contact.html" class="btn btn-outline" style="min-width: 200px;">Book a Tour</a>
           </div>
         </div>
       </div>
@@ -138,9 +141,9 @@
           style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; gap: 4rem;">
           <div class="media-frame" style="aspect-ratio: 4/3;"><img src="assets/images/grand-ballroom-row.jpg"
               alt="Grand Ballroom" loading="lazy"></div>
-          <div>
-            <h3 style="text-align: left;">The Grand Ballroom</h3>
-            <p style="text-align: left; color: var(--text-secondary); margin-bottom: 1rem;">Ideal for grand
+          <div style="text-align: center;">
+            <h3>The Grand Ballroom</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Ideal for grand
               celebrations, featuring crystal chandeliers and floor-to-ceiling windows. Up to 500 guests.</p>
             <a href="services.html" class="link-underline" style="font-weight: 500;">Discover More</a>
           </div>
@@ -151,9 +154,9 @@
           style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; gap: 4rem; direction: rtl;">
           <div class="media-frame" style="aspect-ratio: 4/3;"><img src="assets/images/garden-pavilion-row.jpg"
               alt="Garden Pavilion" loading="lazy"></div>
-          <div style="direction: ltr;">
-            <h3 style="text-align: left;">Garden Pavilion</h3>
-            <p style="text-align: left; color: var(--text-secondary); margin-bottom: 1rem;">An intimate indoor-outdoor
+          <div style="direction: ltr; text-align: center;">
+            <h3>Garden Pavilion</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">An intimate indoor-outdoor
               experience surrounded by manicured lawns and vibrant floral arrangements. Up to 250 guests.</p>
             <a href="services.html" class="link-underline" style="font-weight: 500;">Discover More</a>
           </div>
@@ -270,21 +273,201 @@
       </div>
     </section>
 
+    <!-- The Run of the Day — interactive -->
+    <section class="container" style="padding-block: 6rem;">
+      <div class="section-heading" style="text-align: center; margin-bottom: 4rem;">
+        <span class="caption eyebrow">Plan It Out</span>
+        <h2>Shape the Run of Your Day</h2>
+        <p class="subtext">Choose when you begin and how you want to eat. The schedule rewrites itself as you go.</p>
+      </div>
+
+      <div class="estimator" data-runsheet>
+        <div class="estimator-controls">
+
+          <div class="control-group">
+            <span class="caption">01 &mdash; The ceremony begins</span>
+            <div class="choice-grid">
+              <div class="choice">
+                <input type="radio" id="run-start-13" name="run-start" value="780">
+                <label for="run-start-13">
+                  <span class="choice-title">1:00 pm</span>
+                  <span class="choice-note">An early vow and a long, slow afternoon.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-start-15" name="run-start" value="900" checked>
+                <label for="run-start-15">
+                  <span class="choice-title">3:00 pm</span>
+                  <span class="choice-note">Our most requested hour, in the best light.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-start-17" name="run-start" value="1020">
+                <label for="run-start-17">
+                  <span class="choice-title">5:00 pm</span>
+                  <span class="choice-note">Straight into the evening, dinner by candlelight.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="caption">02 &mdash; Drinks and photographs</span>
+            <div class="choice-grid">
+              <div class="choice">
+                <input type="radio" id="run-drinks-60" name="run-drinks" value="60" data-label="a one hour reception">
+                <label for="run-drinks-60">
+                  <span class="choice-title">1 hour</span>
+                  <span class="choice-note">Brisk. Photographs happen around the guests.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-drinks-90" name="run-drinks" value="90" data-label="a 90 minute reception"
+                  checked>
+                <label for="run-drinks-90">
+                  <span class="choice-title">90 minutes</span>
+                  <span class="choice-note">Room to breathe, and time for the group shots.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-drinks-120" name="run-drinks" value="120"
+                  data-label="a two hour reception">
+                <label for="run-drinks-120">
+                  <span class="choice-title">2 hours</span>
+                  <span class="choice-note">Lawn games, a second canapé service, no hurry.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="caption">03 &mdash; How you want to eat</span>
+            <div class="choice-grid">
+              <div class="choice">
+                <input type="radio" id="run-dinner-90" name="run-dinner" value="90" data-label="grazing and canapés"
+                  data-line="Grazing tables and hot canapés, served standing — no seating plan required.">
+                <label for="run-dinner-90">
+                  <span class="choice-title">Grazing</span>
+                  <span class="choice-note">Standing, sociable, 90 minutes.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-dinner-120" name="run-dinner" value="120" data-label="three courses" checked
+                  data-line="Three courses, paced across two hours, with speeches timed to land between them.">
+                <label for="run-dinner-120">
+                  <span class="choice-title">Three courses</span>
+                  <span class="choice-note">Seated and plated, 2 hours.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-dinner-150" name="run-dinner" value="150" data-label="a family-style feast"
+                  data-line="Shared platters down the length of the table. It changes how a table talks.">
+                <label for="run-dinner-150">
+                  <span class="choice-title">Family style</span>
+                  <span class="choice-note">Shared platters, 2 hours 30.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="caption">04 &mdash; The end of the night</span>
+            <div class="choice-grid">
+              <div class="choice">
+                <input type="radio" id="run-end-0" name="run-end" value="1440" data-label="a midnight send-off" checked>
+                <label for="run-end-0">
+                  <span class="choice-title">Midnight</span>
+                  <span class="choice-note">Music off at 11:45, carriages at twelve.</span>
+                </label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="run-end-1" name="run-end" value="1500" data-label="a late licence">
+                <label for="run-end-1">
+                  <span class="choice-title">1:00 am</span>
+                  <span class="choice-note">Late licence. Available on any Friday or Saturday.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="estimate-card">
+          <span class="caption">Your Run of the Day</span>
+          <p class="estimate-total" data-run-span>2:30 pm &ndash; 12:00 am</p>
+          <p class="estimate-sub" data-run-sub>Three courses after a 90 minute reception</p>
+
+          <div class="estimate-note" data-state="ok" data-run-note>
+            <i class="ph ph-check-circle" data-run-note-icon></i>
+            <span data-run-note-text>A comfortable shape — dinner sits down in good light.</span>
+          </div>
+
+          <ol class="runsheet" data-run-list>
+            <li>
+              <span class="runsheet-time">2:30 pm</span>
+              <div>
+                <h5>Guests Arrive</h5>
+                <p>Parking, the entrance hall, and a drink in hand before anyone is asked to sit down.</p>
+              </div>
+            </li>
+            <li>
+              <span class="runsheet-time">3:00 pm</span>
+              <div>
+                <h5>Ceremony</h5>
+                <p>Thirty minutes, give or take. We hold the room quiet from ten to the hour.</p>
+              </div>
+            </li>
+            <li>
+              <span class="runsheet-time">3:30 pm</span>
+              <div>
+                <h5>Drinks &amp; Photographs</h5>
+                <p>Canapés on the lawn while we turn the room behind you.</p>
+              </div>
+            </li>
+            <li>
+              <span class="runsheet-time">5:00 pm</span>
+              <div>
+                <h5>Dinner</h5>
+                <p>Three courses, paced across two hours, with speeches timed to land between them.</p>
+              </div>
+            </li>
+            <li>
+              <span class="runsheet-time">7:00 pm</span>
+              <div>
+                <h5>First Dance</h5>
+                <p>The lights drop by about forty percent, and the evening changes gear.</p>
+              </div>
+            </li>
+            <li>
+              <span class="runsheet-time">12:00 am</span>
+              <div>
+                <h5>Send-off</h5>
+                <p>Something hot and unpretentious, then sparklers at the door.</p>
+              </div>
+            </li>
+          </ol>
+
+          <a href="contact.html" class="btn btn-primary" style="width: 100%;">Book a Private Tour</a>
+          <p class="runsheet-note">Indicative only &mdash; every timing here has been moved before.</p>
+        </aside>
+      </div>
+    </section>
+
     <!-- Why Vowly / Testimonials Combined visually -->
     <section style="background-color: var(--bg-secondary); padding-block: 6rem;">
       <div class="container grid grid-2" style="align-items: center; gap: 4rem;">
-        <div style="text-align: start;">
-          <span class="caption eyebrow is-start">Why Vowly</span>
-          <h2 style="text-align: start;">The Vowly Promise</h2>
-          <p class="lead" style="text-align: left; margin-bottom: 2rem;">A commitment to bringing your unique vision to
+        <div style="text-align: center;">
+          <span class="caption eyebrow">Why Vowly</span>
+          <h2>The Vowly Promise</h2>
+          <p class="lead" style="margin-bottom: 2rem;">A commitment to bringing your unique vision to
             life.</p>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
             <li>
-              <h5 style="text-align: left; margin-bottom: 0.25rem;">Expert Curation</h5>
+              <h5 style="margin-bottom: 0.25rem;">Expert Curation</h5>
               <p style="color: var(--text-secondary);">Only the finest vendors and culinary experiences.</p>
             </li>
             <li>
-              <h5 style="text-align: left; margin-bottom: 0.25rem;">Seamless Booking</h5>
+              <h5 style="margin-bottom: 0.25rem;">Seamless Booking</h5>
               <p style="color: var(--text-secondary);">Manage contracts, payments, and details in one modern dashboard.
               </p>
             </li>
@@ -295,8 +478,8 @@
           <p class="pull-quote">Choosing Vowly was the best decision we made. The venue was impeccable and the process
             was stress-free. True luxury from start to finish.</p>
           <div class="quote-attrib">
-            <!-- PLACEHOLDER: swap for your own portrait -->
-            <img class="quote-avatar" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=200&h=200&auto=format&fit=crop&crop=faces" alt="Liam and Charlotte" loading="lazy" width="54" height="54">
+            <img class="quote-avatar" src="assets/images/avatar-liam-charlotte.jpg" alt="Liam and Charlotte"
+              loading="lazy" width="68" height="68">
             <div>
               <h6>Liam &amp; Charlotte</h6>
               <span class="caption">Married May 2024</span>
@@ -329,12 +512,13 @@
 
   </main>
 
-  <!-- Footer (Identical) -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;"><img src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
+          <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;"><img
+              src="assets/images/vowly-logo.svg" alt="Vowly" class="brand-logo" width="109" height="38"></a>
           <p class="caption" style="margin-bottom: 1rem; max-width: 300px; text-align: start;">Redefining luxury
             celebrations with breathtaking venues and impeccable service.</p>
           <div style="display: flex; gap: 1rem;">
@@ -364,6 +548,7 @@
         <div class="footer-col">
           <h5>Newsletter</h5>
           <p class="caption" style="text-align: start;">Subscribe for inspiration and exclusive offers.</p>
+          <!-- Newsletter Integration Placeholder -->
           <form style="margin-top: 1rem; display: flex; gap: 0.5rem;" onsubmit="event.preventDefault();">
             <input type="email" placeholder="Email Address" class="form-control"
               style="padding: 0.5rem; font-size: 0.875rem;" required aria-label="Email Address">
