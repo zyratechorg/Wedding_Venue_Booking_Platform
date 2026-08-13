@@ -2670,7 +2670,8 @@ body.lightbox-open { overflow: hidden; }
   height: 0;
 }
 .choice label {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   padding: var(--space-3);
   border: 1px solid var(--border-color);
@@ -2697,14 +2698,15 @@ body.lightbox-open { overflow: hidden; }
 }
 .choice .choice-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-1);
   font-family: var(--font-serif);
   font-size: 1.25rem;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-block-end: 4px;
+  margin-block-end: 6px;
 }
 /* The tick only appears once selected */
 .choice .choice-title::after {
@@ -2714,6 +2716,8 @@ body.lightbox-open { overflow: hidden; }
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
+  /* nudge onto the optical centre of the title's first line */
+  margin-block-start: calc((1.25em - 20px) / 2);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -2726,18 +2730,40 @@ body.lightbox-open { overflow: hidden; }
   border-color: var(--accent);
   color: var(--on-accent);
 }
+/* Titles wrap to different line counts across tiles; reserving two lines keeps
+   every note and price on the same baseline as its neighbours */
+.choice-grid--venues .choice-title {
+  min-height: 2.5em;
+}
 .choice .choice-note {
   font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--text-secondary);
   display: block;
 }
+/* Note takes the slack so the price always sits on the tile's bottom edge */
+.choice .choice-note:not(:last-child) {
+  flex: 1 0 auto;
+  margin-block-end: var(--space-2);
+}
 .choice .choice-price {
-  font-size: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75em;
+  row-gap: 2px;
+  margin-block-start: auto;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-deep);
-  display: block;
-  margin-block-start: var(--space-1);
+}
+.choice .choice-capacity {
+  color: var(--text-muted);
+}
+.choice .choice-from {
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* Guest slider */

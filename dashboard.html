@@ -27,7 +27,8 @@
     .dashboard-sidebar {
       display: flex;
       flex-direction: column;
-      border-right: 1px solid var(--border-color);
+      /* logical, so the divider stays on the inner edge in RTL */
+      border-inline-end: 1px solid var(--border-color);
       padding-block: 1.75rem;
       padding-inline-end: 1rem;
       align-self: start;
@@ -148,6 +149,26 @@
       padding: 0;
       font-size: 0;
       color: transparent;
+    }
+
+    /* From 1024 up this is an app shell, not a marketing page: the container's
+       centred 1240px track would float the rail ~100px in from the left on a
+       1440 screen, so the shell goes full-bleed and the sidebar owns the edge. */
+    @media (min-width: 1024px) {
+      .dashboard-layout {
+        max-width: none;
+        margin-inline: 0;
+        padding-inline: 0;
+      }
+      .dashboard-sidebar { padding-inline-start: 1.25rem; }
+      .is-collapsed .dashboard-sidebar { padding-inline-start: 0; }
+      .dashboard-content { padding-inline-end: var(--space-4); }
+
+      /* Keep the app bar on the same edges so the hamburger lines up with the rail */
+      .dash-bar > .container {
+        max-width: none;
+        padding-inline: 1.25rem;
+      }
     }
 
     .dash-backdrop {
@@ -505,6 +526,122 @@
     [data-theme="dark"] .status-pending   { background: rgba(216, 188, 145, 0.14); color: #E4C68F; border-color: rgba(216, 188, 145, 0.28); }
     [data-theme="dark"] .status-confirmed { background: rgba(168, 190, 147, 0.14); color: #B6CFA1; border-color: rgba(168, 190, 147, 0.3); }
 
+    /* --- Profile & Settings: identity header --- */
+    .profile-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.25rem;
+      max-width: 600px;
+      margin-block-end: 2.25rem;
+      padding: 2.25rem 1.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(120% 140% at 100% 0%, var(--accent-wash), transparent 60%),
+        var(--bg-secondary);
+      box-shadow: var(--shadow);
+      transition: border-color 0.35s var(--ease-soft), box-shadow 0.45s var(--ease-out),
+                  transform 0.45s var(--ease-out);
+    }
+    .profile-head:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border-color));
+      box-shadow: 0 18px 48px -28px rgba(29, 31, 34, 0.45);
+      transform: translateY(-3px);
+    }
+
+    /* The avatar is the second way into the file picker — hence the label */
+    .profile-avatar {
+      position: relative;
+      flex: 0 0 auto;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      transition: border-color 0.35s var(--ease-soft), box-shadow 0.45s var(--ease-out);
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out), filter 0.4s var(--ease-soft);
+    }
+    .profile-avatar:hover,
+    .profile-avatar:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-wash);
+    }
+    .profile-avatar:hover img,
+    .profile-avatar:focus-within img {
+      transform: scale(1.07);
+      filter: brightness(0.62);
+    }
+    .profile-avatar-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-soft);
+    }
+    .profile-avatar:hover .profile-avatar-overlay,
+    .profile-avatar:focus-within .profile-avatar-overlay { opacity: 1; }
+    /* Off-screen but still focusable, so the picker is reachable by keyboard */
+    .profile-avatar input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .profile-identity { max-width: 100%; }
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 520;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-block: 0.65rem 0.3rem;
+      transition: color 0.35s var(--ease-soft);
+    }
+    .profile-head:hover .profile-name { color: var(--accent-deep); }
+    .profile-meta {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+    .profile-photo-btn {
+      cursor: pointer;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.75rem;
+    }
+    .profile-photo-hint {
+      display: block;
+      margin-block-start: 0.6rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .profile-head .status-badge { transition: border-color 0.35s var(--ease-soft); }
+    .profile-head:hover .status-badge {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    @media (max-width: 600px) {
+      .profile-head { gap: 1rem; padding: 1.75rem 1.25rem; }
+      .profile-avatar { width: 84px; height: 84px; }
+      .profile-name { font-size: 1.5rem; }
+    }
+
 /* ============ below 1024 (768 + 360): sidebar becomes a drawer ======= */
     @media (max-width: 1023px) {
       .dashboard-layout,
@@ -524,7 +661,7 @@
         z-index: 1100;
         padding: 1.5rem 1.25rem;
         background-color: var(--bg-primary);
-        border-right: 1px solid var(--border-color);
+        border-inline-end: 1px solid var(--border-color);
         box-shadow: 24px 0 64px -24px rgba(10, 11, 12, 0.4);
         transform: translateX(-100%);
         transition: transform 0.45s var(--ease-out);
@@ -896,7 +1033,26 @@
         <!-- 8. Profile & Settings -->
         <section id="profile" class="dashboard-pane">
           <h2 style="text-align: left; margin-bottom: 1rem;">Profile & Settings</h2>
-          
+
+          <div class="profile-head">
+            <label class="profile-avatar" for="prof_photo" title="Change photo">
+              <img src="assets/images/avatar-emma-james.jpg" alt="Emma &amp; James" width="96" height="96"
+                   data-profile-photo>
+              <span class="profile-avatar-overlay" aria-hidden="true"><i class="ph ph-camera"></i></span>
+              <input type="file" id="prof_photo" accept="image/*" aria-label="Change profile photo"
+                     data-profile-photo-input>
+            </label>
+            <div class="profile-identity">
+              <span class="status-badge status-confirmed">Confirmed Booking</span>
+              <p class="profile-name" data-profile-name>Emma &amp; James</p>
+              <p class="profile-meta" data-profile-email>hello@example.com</p>
+            </div>
+            <div>
+              <label class="btn btn-outline profile-photo-btn" for="prof_photo">Change Photo</label>
+              <span class="profile-photo-hint">JPG or PNG</span>
+            </div>
+          </div>
+
           <form class="needs-validation" novalidate style="max-width: 600px;">
             <div class="form-group">
               <label class="form-label" for="prof_names">Names</label>

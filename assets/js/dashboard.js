@@ -268,6 +268,40 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================================
+     Profile header — photo preview, and identity mirrors the form fields
+     ========================================================================= */
+  const profilePhoto = document.querySelector('[data-profile-photo]');
+  const profilePhotoInput = document.querySelector('[data-profile-photo-input]');
+
+  if (profilePhoto && profilePhotoInput) {
+    profilePhotoInput.addEventListener('change', () => {
+      const file = profilePhotoInput.files && profilePhotoInput.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+
+      // Released once the browser has read it, so the object URL is not leaked
+      const preview = URL.createObjectURL(file);
+      profilePhoto.addEventListener('load', () => URL.revokeObjectURL(preview), { once: true });
+      profilePhoto.src = preview;
+    });
+  }
+
+  /* Typing in the Names / Email fields updates the header as you go */
+  [
+    ['prof_names', '[data-profile-name]'],
+    ['prof_email', '[data-profile-email]']
+  ].forEach(([inputId, targetSelector]) => {
+    const input = document.getElementById(inputId);
+    const target = document.querySelector(targetSelector);
+    if (!input || !target) return;
+
+    input.addEventListener('input', () => {
+      const value = input.value.trim();
+      if (value) target.textContent = value;
+      if (inputId === 'prof_names' && profilePhoto && value) profilePhoto.alt = value;
+    });
+  });
+
+  /* =========================================================================
      Add-ons Calculator
      ========================================================================= */
   const addonCheckboxes = document.querySelectorAll('.addon-checkbox');

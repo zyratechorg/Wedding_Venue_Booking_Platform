@@ -263,14 +263,17 @@
               <legend class="caption"
                 style="text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.6875rem; color: var(--text-muted); margin-block-end: 1.5rem;">
                 01 &mdash; Choose your setting</legend>
-              <div class="choice-grid">
+              <div class="choice-grid choice-grid--venues">
                 <div class="choice">
                   <input type="radio" id="venue-ballroom" name="venue" value="ballroom" data-base="15000"
                     data-per-guest="145" data-min="250" data-max="500" data-label="The Grand Ballroom">
                   <label for="venue-ballroom">
                     <span class="choice-title">The Grand Ballroom</span>
                     <span class="choice-note">Crystal chandeliers, soaring ceilings.</span>
-                    <span class="choice-price">250&ndash;500 guests &middot; from $15,000</span>
+                    <span class="choice-price">
+                      <span class="choice-capacity">250&ndash;500 guests</span>
+                      <span class="choice-from">from $15,000</span>
+                    </span>
                   </label>
                 </div>
                 <div class="choice">
@@ -279,7 +282,10 @@
                   <label for="venue-pavilion">
                     <span class="choice-title">Garden Pavilion</span>
                     <span class="choice-note">Glass walls onto curated gardens.</span>
-                    <span class="choice-price">100&ndash;250 guests &middot; from $10,000</span>
+                    <span class="choice-price">
+                      <span class="choice-capacity">100&ndash;250 guests</span>
+                      <span class="choice-from">from $10,000</span>
+                    </span>
                   </label>
                 </div>
                 <div class="choice">
@@ -288,7 +294,10 @@
                   <label for="venue-crystal">
                     <span class="choice-title">Crystal Banquet</span>
                     <span class="choice-note">Intimate, modern, beautifully lit.</span>
-                    <span class="choice-price">50&ndash;150 guests &middot; from $7,500</span>
+                    <span class="choice-price">
+                      <span class="choice-capacity">50&ndash;150 guests</span>
+                      <span class="choice-from">from $7,500</span>
+                    </span>
                   </label>
                 </div>
               </div>
