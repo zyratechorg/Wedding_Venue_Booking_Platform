@@ -1491,9 +1491,13 @@ section {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-.navbar.is-over-hero:not(.is-scrolled) .btn-primary:hover {
-  background-color: rgba(255, 255, 255, 0.95);
-  color: var(--text-primary);
+.navbar.is-over-hero:not(.is-scrolled) .btn-primary:hover,
+.navbar.is-over-hero:not(.is-scrolled) .btn-primary:focus-visible {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  /* fixed dark ink — --text-primary is near-white in the dark theme, which
+     made the label disappear against the white hover fill */
+  color: #1D1F22;
 }
 
 .navbar .container {
